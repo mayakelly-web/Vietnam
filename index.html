@@ -4,17 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2efe7">
-    <meta name="description" content="The People of the Place: a journey through sustainable interventions in Vietnam.">
-    <title>The People of the Place — Vietnam</title>
+    <meta name="description" content="Nature Based: A brief narrative of the parallel between Nature based solutions in urban areas and nature based living in rural areas of Vietnam.">
+    <title>Nature Based — Vietnam</title>
     <style>
       :root {
         color-scheme: light;
         --paper: #f2efe7;
-        --ink: #263b32;
-        --muted: #788078;
+        --ink: #000000;
+        --muted: #000000;
         --line: #c9c8b9;
         --green: #879a81;
-        --red: #d26046;
+        --nature: #65835c;
+        --chapter-paper: #e9e7de;
         --serif: Georgia, "Times New Roman", serif;
         --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
       }
@@ -46,7 +47,7 @@
         width: 100%;
         align-items: center;
         justify-content: space-between;
-        padding: 28px 5.2vw;
+        padding: 10px 5.2vw;
         color: var(--ink);
       }
 
@@ -56,7 +57,6 @@
       .map-caption,
       .chapter-index,
       .scroll-cue,
-      .coordinates,
       .chapter-meta {
         font-size: 10px;
         font-weight: 500;
@@ -68,22 +68,27 @@
       .wordmark {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 7px;
+        font-size: 6px;
+        letter-spacing: 0.1em;
       }
 
       .wordmark-mark {
-        width: 9px;
-        height: 9px;
+        width: 5px;
+        height: 5px;
         border-radius: 50%;
-        background: var(--red);
+        background: var(--nature);
       }
 
       .topbar-note {
         color: var(--muted);
+        font-size: 5px;
+        letter-spacing: 0.1em;
       }
 
       .journey {
         position: relative;
+        z-index: 2;
         height: 190svh;
       }
 
@@ -127,7 +132,7 @@
       .eyebrow::before {
         width: 24px;
         height: 1px;
-        background: var(--red);
+        background: var(--nature);
         content: "";
       }
 
@@ -137,37 +142,57 @@
         margin-top: 0;
       }
 
+      em,
+      i {
+        font-style: normal;
+      }
+
       h1 {
         max-width: 470px;
         margin-bottom: 22px;
         font-family: var(--serif);
-        font-size: clamp(48px, 6.6vw, 88px);
+        font-size: clamp(34px, 4.2vw, 58px);
         font-weight: 400;
         letter-spacing: -0.065em;
         line-height: 0.98;
       }
 
+      .hero-title {
+        font-size: clamp(48px, 6vw, 78px);
+      }
+
+      .hero-description {
+        display: block;
+        max-width: 380px;
+        font-size: clamp(18px, 1.55vw, 22px);
+        letter-spacing: 0;
+        line-height: 1.35;
+      }
+
       h1 em,
       .chapter-title em {
-        color: var(--red);
+        color: var(--ink);
         font-weight: 400;
       }
 
       .intro-description {
         max-width: 320px;
         margin-bottom: 0;
-        color: #687169;
+        color: var(--ink);
         font-size: 13px;
         line-height: 1.8;
       }
 
       .map-wrap {
-        position: absolute;
+        position: fixed;
+        z-index: 1;
         top: 8%;
         right: 8%;
         width: min(46vw, 550px);
         height: 84%;
-        opacity: 0.96;
+        opacity: 0.65;
+        pointer-events: none;
+        transition: opacity 500ms ease;
       }
 
       .map {
@@ -194,41 +219,31 @@
       }
 
       .map-place-small {
-        fill: #747e74;
+        fill: var(--ink);
         font-family: var(--sans);
         font-size: 9px;
         letter-spacing: 1.5px;
       }
 
-      .map-label-line {
-        stroke: #7e887d;
-        stroke-width: 0.8;
-      }
-
-      .place-dot {
-        fill: var(--red);
+      .map-marker {
+        fill: var(--nature);
         stroke: var(--paper);
-        stroke-width: 4;
+        stroke-width: 2.5;
+        vector-effect: non-scaling-stroke;
       }
 
-      .ha-giang-dot {
+      .map-label {
         fill: var(--ink);
-        stroke: var(--paper);
-        stroke-width: 3;
+        font-family: var(--sans);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 1px;
       }
 
       .map-caption {
         position: absolute;
         right: 0;
         bottom: 1%;
-        color: var(--muted);
-        font-size: 8px;
-      }
-
-      .coordinates {
-        position: absolute;
-        right: 5.2vw;
-        bottom: 8%;
         color: var(--muted);
         font-size: 8px;
       }
@@ -248,7 +263,7 @@
         display: block;
         width: 34px;
         height: 1px;
-        background: var(--red);
+        background: var(--nature);
         transform-origin: left center;
         animation: cue 1.8s ease-in-out infinite;
       }
@@ -265,7 +280,7 @@
 
       .route-line {
         fill: none;
-        stroke: var(--red);
+        stroke: var(--nature);
         stroke-dasharray: 1;
         stroke-dashoffset: 1;
         stroke-linecap: round;
@@ -276,8 +291,15 @@
       .chapter-title-wrap {
         position: absolute;
         z-index: 2;
-        bottom: 15%;
-        left: 11.5%;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        min-height: 27%;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2.5% 11.5%;
+        background: var(--chapter-paper);
         opacity: 0;
         transform: translateY(14px);
         transition: opacity 180ms linear, transform 220ms ease-out;
@@ -305,11 +327,12 @@
 
       .chapter {
         position: relative;
+        z-index: 2;
         min-height: 100svh;
         padding: 15vh 11.5% 12vh;
         overflow: hidden;
         isolation: isolate;
-        background: #e9e7de;
+        background: rgb(233 231 222 / 58%);
       }
 
       .chapter::before {
@@ -317,6 +340,8 @@
       }
 
       .chapter-content {
+        position: relative;
+        z-index: 2;
         display: grid;
         max-width: 1020px;
         min-height: 68svh;
@@ -352,20 +377,22 @@
       .narrative p {
         max-width: 420px;
         margin-bottom: 22px;
-        color: #59645b;
+        color: var(--ink);
         font-family: var(--serif);
         font-size: clamp(18px, 2vw, 24px);
         line-height: 1.65;
       }
 
       .narrative .placeholder-note {
-        color: #7a8279;
+        color: var(--ink);
         font-family: var(--sans);
         font-size: 12px;
         line-height: 1.8;
       }
 
       .chapter-footer {
+        position: relative;
+        z-index: 2;
         display: flex;
         max-width: 1020px;
         justify-content: space-between;
@@ -388,11 +415,12 @@
 
       @media (max-width: 700px) {
         .topbar {
-          padding: 23px 7vw;
+          padding: 10px 7vw;
         }
 
         .topbar-note {
-          max-width: 150px;
+          max-width: 130px;
+          font-size: 5px;
           text-align: right;
         }
 
@@ -412,7 +440,16 @@
 
         h1 {
           max-width: 380px;
-          font-size: clamp(50px, 12vw, 72px);
+          font-size: clamp(32px, 8vw, 48px);
+        }
+
+        .hero-title {
+          font-size: clamp(42px, 11vw, 62px);
+        }
+
+        .hero-description {
+          max-width: 320px;
+          font-size: 18px;
         }
 
         .intro-description {
@@ -437,15 +474,9 @@
           left: 7%;
         }
 
-        .coordinates {
-          right: 7%;
-          bottom: 5%;
-          font-size: 7px;
-        }
-
         .chapter-title-wrap {
-          bottom: 13%;
-          left: 8%;
+          min-height: 25%;
+          padding: 5% 8%;
         }
 
         .chapter-title {
@@ -494,7 +525,7 @@
   <body>
     <header class="topbar">
       <div class="wordmark"><span class="wordmark-mark" aria-hidden="true"></span> Fieldnotes / Vietnam</div>
-      <div class="topbar-note">A study in place, people &amp; possibility</div>
+      <div class="topbar-note">A Michael P. Metcalf Memorial Fund and Christine T. Grinavic Adventurer's Fund Project</div>
     </header>
 
     <main>
@@ -502,23 +533,34 @@
         <div class="scene" id="scene">
           <div class="intro-copy" id="intro-copy">
             <p class="eyebrow">Ha Noi · Sa Pa · Ha Giang </p>
-            <h1>The People<br>of the Place<span>:</span><br><em>Sustainable</em><br>interventions<br>in Vietnam</h1>
-            <p class="intro-description">Caption 1.</p>
+            <h1><span class="hero-title">Nature Based:</span><br><span class="hero-description">A brief narrative of the parallel between<br>Nature based solutions in urban areas<br>and nature based living in rural areas of Vietnam.</span></h1>
           </div>
 
-          <div class="map-wrap" aria-label="Outline of Vietnam with Hanoi and the Ha Giang Loop marked">
+          <div class="map-wrap" id="map-wrap" aria-label="Map of Vietnam with five destinations labeled">
             <svg class="map" viewBox="0 0 440 760" role="img" aria-labelledby="map-title map-description">
               <title id="map-title">Vietnam</title>
-              <desc id="map-description">Detailed, transparent outline of Vietnam showing Hanoi and the Ha Giang Loop.</desc>
+              <desc id="map-description">Outline map of Vietnam marking Sa Pa, Ha Giang, Bai Tu Long Bay, Hanoi, and Ninh Binh.</desc>
               <path class="map-land" d="M 65.0 78.6 L 66.5 81.9 L 69.2 84.1 L 69.8 85.8 L 72.7 87.5 L 73.7 89.0 L 75.4 89.6 L 75.6 90.4 L 77.9 91.4 L 78.4 93.4 L 81.7 95.0 L 80.4 96.1 L 81.2 97.6 L 85.6 100.3 L 86.1 102.3 L 87.3 102.7 L 87.8 105.9 L 87.3 108.1 L 88.8 111.5 L 92.1 111.2 L 95.1 108.1 L 94.3 104.2 L 95.0 103.1 L 96.4 103.5 L 96.9 109.1 L 100.0 108.7 L 101.5 107.7 L 102.3 114.7 L 97.7 119.9 L 97.4 121.5 L 99.8 120.4 L 98.3 124.1 L 98.1 126.7 L 95.7 127.2 L 94.8 129.0 L 98.4 129.7 L 99.1 130.9 L 98.4 132.6 L 99.9 133.4 L 101.6 137.3 L 104.5 138.2 L 107.6 144.4 L 111.6 144.7 L 113.7 147.7 L 115.5 147.7 L 120.2 149.6 L 121.6 149.4 L 123.4 147.8 L 124.9 150.6 L 128.4 151.4 L 132.0 153.6 L 132.5 155.0 L 133.7 155.1 L 135.4 154.9 L 135.4 153.0 L 137.8 150.5 L 138.1 148.0 L 139.2 146.0 L 143.0 144.7 L 148.6 144.4 L 150.7 141.4 L 152.0 141.5 L 152.9 142.3 L 156.3 143.0 L 157.5 144.4 L 159.5 144.1 L 161.3 146.8 L 165.3 149.7 L 167.4 150.3 L 168.9 153.3 L 171.8 153.0 L 173.0 154.6 L 174.4 155.1 L 174.2 157.0 L 172.0 157.3 L 168.8 160.8 L 163.3 163.3 L 163.4 165.2 L 164.5 166.0 L 164.8 167.7 L 168.0 168.5 L 170.9 166.2 L 174.1 165.4 L 174.9 163.7 L 176.0 163.5 L 178.3 166.2 L 174.5 168.3 L 174.4 173.7 L 177.9 175.3 L 181.4 175.8 L 184.8 178.0 L 187.5 177.6 L 190.6 180.5 L 188.1 182.5 L 184.5 187.2 L 182.8 193.3 L 178.0 195.5 L 175.7 198.2 L 175.6 199.6 L 174.3 200.6 L 169.9 201.6 L 166.0 199.3 L 164.0 197.3 L 162.4 197.3 L 161.0 198.5 L 158.3 197.2 L 156.7 197.1 L 154.1 197.7 L 153.0 199.2 L 149.5 198.4 L 148.9 200.3 L 151.1 203.7 L 151.7 206.6 L 149.7 208.1 L 149.6 209.9 L 145.3 211.1 L 144.3 212.7 L 141.2 214.8 L 143.3 215.8 L 144.7 217.7 L 149.9 218.3 L 155.2 219.9 L 156.3 223.1 L 159.1 223.6 L 164.1 226.2 L 166.7 229.3 L 168.5 228.5 L 170.4 229.6 L 171.9 232.4 L 180.4 238.2 L 183.7 238.8 L 187.2 238.2 L 188.6 240.4 L 191.8 240.5 L 195.3 241.9 L 196.3 241.5 L 199.7 244.5 L 199.8 245.3 L 197.6 246.0 L 196.7 247.4 L 195.4 253.0 L 199.3 255.8 L 199.1 258.1 L 201.6 259.3 L 202.3 260.9 L 203.9 261.8 L 205.1 260.9 L 205.7 264.4 L 208.0 265.5 L 209.5 265.1 L 211.0 263.3 L 212.6 263.8 L 213.5 266.8 L 216.4 269.0 L 216.4 271.6 L 219.2 273.0 L 217.8 277.1 L 220.5 279.1 L 220.7 281.2 L 222.5 283.0 L 224.2 286.9 L 225.4 286.8 L 228.6 288.8 L 236.5 298.0 L 244.0 304.6 L 246.0 305.2 L 246.9 304.5 L 246.8 303.4 L 248.1 303.5 L 249.5 306.2 L 248.5 307.0 L 253.0 312.8 L 254.0 316.2 L 258.8 317.7 L 258.6 319.4 L 257.5 320.3 L 259.2 322.1 L 258.8 328.3 L 259.6 332.0 L 262.2 334.7 L 263.3 334.5 L 264.3 335.7 L 263.2 337.0 L 264.4 340.4 L 267.6 342.1 L 268.8 341.1 L 269.0 339.8 L 270.5 339.3 L 271.8 336.8 L 272.8 336.9 L 273.6 337.7 L 273.4 341.5 L 277.3 345.3 L 277.1 346.9 L 282.9 346.9 L 285.1 348.5 L 285.3 351.8 L 286.1 353.1 L 287.2 353.9 L 289.5 353.9 L 293.2 357.5 L 298.8 357.0 L 299.4 359.3 L 296.7 365.1 L 293.4 365.3 L 288.7 367.7 L 288.0 371.5 L 290.3 372.2 L 291.2 373.8 L 290.5 375.6 L 291.2 376.6 L 294.2 377.6 L 295.7 382.4 L 299.7 382.6 L 302.0 384.0 L 302.1 385.8 L 303.1 386.7 L 306.3 386.0 L 305.6 388.4 L 307.1 390.7 L 306.2 391.7 L 306.6 394.2 L 305.4 395.3 L 306.4 397.2 L 305.6 400.4 L 306.3 402.4 L 302.6 402.2 L 299.8 403.9 L 300.4 406.2 L 304.4 409.2 L 304.3 411.0 L 301.5 414.0 L 302.9 414.8 L 302.5 416.5 L 303.8 417.3 L 303.5 419.6 L 301.9 425.3 L 301.0 426.1 L 300.9 428.4 L 296.8 433.2 L 296.4 439.0 L 293.7 443.6 L 295.7 444.8 L 294.9 447.0 L 295.8 448.8 L 298.5 448.6 L 299.5 451.8 L 298.8 453.8 L 299.6 454.4 L 298.9 457.8 L 302.4 459.8 L 305.9 469.1 L 306.5 476.5 L 300.3 491.3 L 300.8 493.1 L 300.1 494.2 L 300.8 495.8 L 300.3 497.1 L 303.1 500.6 L 303.2 505.1 L 304.0 506.2 L 304.3 509.2 L 303.9 515.3 L 302.4 518.7 L 302.6 520.7 L 300.1 522.0 L 297.3 525.3 L 293.1 521.8 L 285.5 524.0 L 284.7 525.5 L 282.1 527.8 L 280.7 530.5 L 278.4 532.1 L 276.0 533.4 L 268.6 532.9 L 267.7 535.3 L 265.9 537.5 L 263.4 537.1 L 262.8 538.0 L 258.0 537.3 L 256.2 537.6 L 254.1 536.9 L 252.7 537.5 L 255.0 542.0 L 254.2 542.5 L 254.4 543.9 L 253.4 545.7 L 254.8 550.8 L 254.3 551.1 L 251.8 549.8 L 248.0 550.1 L 242.8 547.3 L 239.7 547.5 L 236.5 546.1 L 235.3 546.7 L 235.3 548.4 L 233.9 549.7 L 233.9 550.7 L 232.3 551.9 L 229.1 550.6 L 226.3 553.1 L 226.5 555.0 L 229.3 556.2 L 229.3 559.7 L 230.4 561.0 L 229.2 562.2 L 228.8 567.4 L 230.5 568.0 L 230.9 570.0 L 232.1 571.3 L 235.0 571.9 L 236.0 574.1 L 239.4 577.2 L 241.1 575.9 L 243.1 578.4 L 243.7 581.5 L 241.4 581.2 L 241.0 583.7 L 243.2 589.6 L 241.8 588.6 L 237.7 588.5 L 232.3 584.1 L 232.7 585.4 L 231.7 586.3 L 231.8 587.3 L 228.0 586.3 L 228.7 584.6 L 224.8 579.0 L 222.5 579.1 L 219.1 581.2 L 214.1 582.4 L 212.0 582.5 L 209.6 581.5 L 205.4 586.5 L 202.7 585.0 L 197.2 583.6 L 195.2 583.8 L 195.7 582.2 L 195.1 581.9 L 193.2 583.2 L 191.9 585.5 L 193.1 589.8 L 194.6 591.1 L 194.7 592.8 L 188.3 596.5 L 184.9 601.2 L 172.9 600.9 L 168.6 606.4 L 168.0 605.5 L 165.9 605.6 L 165.9 607.8 L 168.1 608.4 L 169.4 612.0 L 170.6 611.7 L 172.1 613.6 L 172.4 616.0 L 171.6 617.1 L 172.3 617.7 L 174.7 618.3 L 176.3 615.5 L 178.9 614.1 L 182.4 616.5 L 185.2 620.4 L 188.5 620.0 L 190.8 621.0 L 195.3 626.5 L 194.8 627.3 L 193.4 626.7 L 192.2 627.2 L 188.3 630.7 L 186.2 630.9 L 183.8 638.9 L 182.0 670.7 L 180.8 676.2 L 182.5 678.7 L 186.2 677.2 L 184.9 679.5 L 181.7 680.9 L 181.1 681.9 L 181.4 684.0 L 178.1 684.4 L 178.1 685.1 L 179.1 686.4 L 182.7 687.7 L 185.1 687.8 L 195.8 684.6 L 199.7 679.6 L 202.3 678.9 L 204.6 676.9 L 207.1 673.2 L 208.1 669.3 L 210.3 666.7 L 215.6 663.2 L 231.9 656.2 L 241.5 653.3 L 242.9 652.0 L 243.1 649.3 L 247.1 645.4 L 247.6 642.5 L 248.7 642.5 L 252.1 645.0 L 256.4 644.2 L 258.7 642.6 L 259.8 640.7 L 260.2 635.4 L 263.9 632.2 L 264.8 630.0 L 263.3 626.8 L 263.6 625.9 L 269.6 619.6 L 269.6 618.0 L 268.0 616.3 L 268.3 615.0 L 269.8 615.0 L 268.0 612.5 L 269.0 611.0 L 268.9 608.1 L 274.0 608.5 L 277.6 606.7 L 277.8 604.4 L 280.2 603.7 L 282.3 605.2 L 283.7 605.3 L 283.1 606.6 L 281.4 607.7 L 282.5 609.9 L 285.6 607.1 L 288.2 606.9 L 290.0 607.6 L 293.0 604.6 L 297.9 603.7 L 299.3 602.2 L 301.8 601.8 L 304.3 598.9 L 312.1 595.8 L 316.3 592.8 L 322.3 593.3 L 323.3 592.2 L 324.6 587.1 L 326.8 584.1 L 331.7 582.5 L 333.9 582.6 L 335.5 584.1 L 336.4 582.4 L 337.4 582.5 L 338.8 578.9 L 340.9 579.2 L 343.5 577.8 L 346.0 573.3 L 351.1 572.0 L 353.8 573.0 L 355.1 571.5 L 355.4 569.5 L 357.7 566.6 L 361.6 565.7 L 363.3 566.7 L 366.2 565.6 L 367.4 564.4 L 366.8 558.9 L 367.8 556.7 L 367.7 555.1 L 370.4 554.5 L 372.3 555.7 L 373.2 553.2 L 374.0 552.9 L 374.3 550.6 L 377.1 547.9 L 374.9 545.3 L 374.7 542.5 L 376.8 541.7 L 377.4 542.6 L 376.5 543.2 L 377.1 543.5 L 378.9 542.0 L 378.0 539.7 L 379.3 538.5 L 376.6 535.9 L 375.3 532.1 L 376.3 529.7 L 375.4 528.7 L 375.9 527.9 L 377.2 528.2 L 375.6 526.7 L 375.3 524.5 L 377.3 523.1 L 375.5 521.1 L 375.3 519.2 L 373.9 518.2 L 374.0 517.0 L 375.4 516.8 L 376.5 518.9 L 377.7 519.1 L 378.7 520.5 L 379.8 520.4 L 381.6 518.6 L 379.5 516.9 L 379.9 514.3 L 378.8 514.8 L 376.8 513.0 L 377.3 510.2 L 375.7 510.8 L 375.1 508.5 L 376.6 505.9 L 381.7 501.7 L 383.0 505.0 L 381.4 506.9 L 382.0 507.7 L 384.4 506.6 L 383.8 508.7 L 385.7 511.2 L 385.7 508.6 L 387.1 507.4 L 384.9 506.3 L 385.0 505.4 L 383.5 504.1 L 382.6 500.1 L 385.3 497.6 L 386.0 497.7 L 385.6 498.8 L 386.7 497.5 L 385.9 495.0 L 380.4 487.7 L 379.5 485.7 L 380.7 484.5 L 379.8 482.5 L 380.6 480.0 L 379.4 478.4 L 379.5 476.7 L 377.7 476.2 L 376.8 474.9 L 377.2 471.2 L 378.1 470.8 L 379.0 471.8 L 378.0 473.3 L 378.6 473.9 L 379.9 473.8 L 381.1 471.7 L 379.8 471.3 L 379.8 469.4 L 378.6 468.4 L 379.4 467.2 L 376.5 463.7 L 377.8 462.5 L 376.6 461.2 L 376.7 458.4 L 379.0 459.3 L 379.8 458.8 L 380.1 453.6 L 377.8 452.1 L 377.9 448.2 L 375.7 443.1 L 376.6 442.1 L 375.1 439.4 L 375.6 437.8 L 372.8 432.6 L 372.0 428.5 L 369.7 423.6 L 369.6 419.8 L 370.3 418.5 L 366.1 411.1 L 362.4 400.9 L 362.5 395.6 L 363.4 395.5 L 364.2 393.8 L 361.7 392.5 L 360.8 388.6 L 359.9 388.6 L 359.0 386.2 L 357.7 385.7 L 357.7 386.8 L 356.6 387.4 L 355.3 386.9 L 352.5 381.7 L 351.0 382.1 L 348.7 380.3 L 342.8 371.8 L 340.5 365.5 L 339.3 365.2 L 335.5 361.5 L 333.7 357.7 L 333.9 356.4 L 337.0 355.6 L 337.7 354.9 L 337.3 354.3 L 335.3 354.4 L 333.4 353.5 L 332.5 354.4 L 333.3 355.6 L 332.5 356.5 L 331.4 356.9 L 329.3 356.2 L 328.8 353.6 L 331.2 351.0 L 327.0 350.2 L 323.7 345.4 L 323.5 346.6 L 322.8 346.7 L 318.1 343.9 L 309.4 336.7 L 300.5 331.3 L 289.3 322.5 L 284.2 316.8 L 283.4 312.1 L 277.4 308.5 L 267.0 300.3 L 262.8 295.6 L 255.0 282.3 L 254.3 277.8 L 255.8 275.7 L 257.8 274.9 L 253.9 269.7 L 253.7 266.9 L 252.8 266.8 L 252.5 267.8 L 249.9 266.9 L 246.3 262.7 L 241.7 259.9 L 238.5 258.9 L 233.4 254.1 L 232.3 251.2 L 230.3 250.3 L 226.5 244.3 L 224.9 239.3 L 221.8 234.0 L 219.0 232.7 L 217.8 229.2 L 219.0 224.9 L 222.7 223.7 L 223.2 218.5 L 227.2 214.2 L 226.8 213.1 L 225.8 212.7 L 225.5 211.1 L 226.5 209.5 L 226.6 203.7 L 227.3 202.9 L 227.5 200.1 L 229.0 197.4 L 230.9 196.9 L 232.1 195.0 L 234.3 187.6 L 236.1 186.7 L 238.3 187.9 L 241.4 186.8 L 244.4 184.8 L 249.2 178.9 L 253.0 175.9 L 255.3 175.1 L 257.9 174.9 L 259.1 175.9 L 260.4 175.2 L 261.8 172.2 L 260.1 168.0 L 261.3 165.2 L 261.0 162.7 L 260.0 161.1 L 260.7 159.2 L 263.9 157.0 L 266.3 153.6 L 268.4 153.3 L 269.5 154.8 L 270.3 154.5 L 267.9 150.0 L 268.6 149.3 L 271.5 149.9 L 274.1 149.0 L 272.5 147.0 L 273.5 144.9 L 277.9 143.7 L 278.5 142.7 L 282.0 142.6 L 285.5 143.9 L 287.9 143.3 L 289.9 141.3 L 294.7 141.2 L 296.5 139.0 L 301.8 135.6 L 305.8 130.4 L 302.7 131.5 L 301.3 129.7 L 302.1 128.1 L 306.0 127.7 L 308.1 124.2 L 311.6 122.9 L 313.7 119.6 L 314.8 119.6 L 315.6 120.9 L 317.4 119.8 L 318.2 120.5 L 318.0 121.8 L 315.4 124.2 L 315.9 125.4 L 317.7 124.4 L 319.9 124.2 L 321.9 123.1 L 322.2 121.5 L 320.7 122.8 L 318.2 122.8 L 318.3 122.3 L 320.5 121.7 L 323.2 118.0 L 324.6 117.2 L 324.5 115.1 L 320.3 115.2 L 317.9 113.4 L 317.4 112.0 L 314.6 111.5 L 308.3 113.7 L 303.6 113.4 L 301.7 114.3 L 300.8 114.2 L 299.3 111.4 L 298.0 111.6 L 295.1 114.2 L 294.4 113.6 L 293.9 110.3 L 291.8 107.9 L 288.9 109.3 L 282.8 105.1 L 278.7 103.6 L 278.7 102.9 L 281.1 100.5 L 278.6 98.2 L 277.2 99.5 L 276.4 99.4 L 274.9 97.4 L 270.9 97.4 L 268.0 95.9 L 265.5 97.5 L 265.0 96.0 L 266.0 92.0 L 265.0 90.5 L 265.6 89.5 L 264.4 88.3 L 265.6 86.3 L 263.6 81.5 L 259.4 81.0 L 260.5 79.4 L 259.5 78.2 L 259.5 76.4 L 260.4 75.1 L 261.5 69.8 L 263.3 70.9 L 265.8 70.7 L 269.0 63.0 L 271.5 61.0 L 267.3 59.3 L 266.0 57.2 L 264.4 57.0 L 263.3 58.0 L 261.5 55.7 L 257.6 54.6 L 256.4 56.3 L 251.3 57.4 L 249.8 58.4 L 245.8 57.4 L 244.6 54.0 L 241.7 52.4 L 235.6 52.5 L 234.8 52.7 L 234.4 54.4 L 228.7 54.9 L 227.7 53.2 L 222.6 49.5 L 215.4 48.6 L 216.0 45.4 L 215.5 44.7 L 212.0 42.1 L 210.3 39.2 L 207.7 38.5 L 204.6 35.0 L 202.0 37.2 L 200.5 40.3 L 198.5 39.6 L 196.2 41.0 L 193.3 40.9 L 190.5 43.1 L 189.3 43.1 L 187.8 44.9 L 186.4 44.3 L 185.1 46.4 L 182.2 47.1 L 182.7 51.1 L 184.1 53.8 L 183.3 55.1 L 180.1 56.8 L 178.7 59.2 L 173.8 60.0 L 172.3 58.7 L 170.2 59.5 L 167.9 61.9 L 162.4 65.7 L 157.9 62.8 L 157.7 59.1 L 151.3 60.6 L 147.9 64.9 L 145.7 73.6 L 142.3 72.0 L 139.0 69.3 L 131.8 61.7 L 130.1 61.5 L 127.2 65.1 L 127.6 67.8 L 125.6 69.6 L 122.3 66.9 L 121.5 63.1 L 117.8 60.7 L 116.5 60.7 L 115.0 62.9 L 114.6 65.8 L 113.8 66.8 L 110.7 67.7 L 109.2 69.1 L 110.2 71.8 L 107.5 73.7 L 105.8 74.0 L 105.6 75.8 L 104.2 76.3 L 99.0 74.1 L 95.8 69.1 L 89.5 65.4 L 87.3 65.5 L 85.3 64.2 L 84.2 64.3 L 84.2 65.0 L 81.6 62.4 L 80.5 62.1 L 78.8 63.0 L 76.1 66.3 L 76.5 67.9 L 75.8 69.5 L 70.2 75.1 L 69.6 76.1 L 70.4 76.9 L 70.2 77.9 L 66.1 77.3 L 65.0 78.6 Z"/>
-              <path class="map-label-line" d="M 190 60 208 48h36"/>
-              <circle class="ha-giang-dot" cx="190" cy="60" r="5"/>
-              <text class="map-place" x="213" y="47">HA GIANG</text>
-              <text class="map-place-small" x="213" y="60">THE LOOP</text>
-              <path class="map-label-line" d="M 228 139 246 121h37"/>
-              <circle class="place-dot" id="hanoi-dot" cx="228" cy="139" r="6"/>
-              <text class="map-place" x="251" y="119">HANOI</text>
-              <text class="map-place-small" x="251" y="132">21°01′ N · 105°51′ E</text>
+              <g aria-label="Sa Pa">
+                <circle class="map-marker" cx="151" cy="82" r="4"/>
+                <text class="map-label" x="144" y="77" text-anchor="end">SA PA</text>
+              </g>
+              <g aria-label="Ha Giang">
+                <circle class="map-marker" cx="190" cy="60" r="4"/>
+                <text class="map-label" x="198" y="57">HA GIANG</text>
+              </g>
+              <g aria-label="Bai Tu Long Bay">
+                <circle class="map-marker" cx="307" cy="137" r="4"/>
+                <text class="map-label" x="316" y="140">BAI TU LONG BAY</text>
+              </g>
+              <g aria-label="Hanoi">
+                <circle class="map-marker" id="hanoi-dot" cx="228" cy="139" r="4"/>
+                <text class="map-label" x="236" y="136">HANOI</text>
+              </g>
+              <g aria-label="Ninh Binh">
+                <circle class="map-marker" cx="232" cy="174" r="4"/>
+                <text class="map-label" x="225" y="180" text-anchor="end">NINH BINH</text>
+              </g>
             </svg>
             <div class="map-caption">Boundary data: geoBoundaries · CC BY 4.0</div>
           </div>
@@ -533,7 +575,6 @@
           </div>
 
           <div class="scroll-cue"><span aria-hidden="true"></span> Scroll to follow the route</div>
-          <div class="coordinates">21°01′ N &nbsp; / &nbsp; 105°51′ E</div>
         </div>
       </section>
 
@@ -550,7 +591,7 @@
           </div>
         </div>
         <footer class="chapter-footer">
-          <span>The People of the Place</span>
+          <span>Nature Based</span>
           <span>Next stop · Ha Giang Loop</span>
         </footer>
       </section>
@@ -561,22 +602,25 @@
         const journey = document.getElementById("journey");
         const scene = document.getElementById("scene");
         const intro = document.getElementById("intro-copy");
-        const dot = document.getElementById("hanoi-dot");
+        const mapWrap = document.getElementById("map-wrap");
+        const mapMarker = document.getElementById("hanoi-dot");
         const heading = document.getElementById("chapter-title");
         const overlay = document.getElementById("route-overlay");
         const route = document.getElementById("route-line");
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+        document.querySelector("main").prepend(mapWrap);
+
         function updateRoute() {
           const sceneRect = scene.getBoundingClientRect();
-          const dotRect = dot.getBoundingClientRect();
+          const markerRect = mapMarker.getBoundingClientRect();
           const headingRect = heading.getBoundingClientRect();
           const width = scene.clientWidth;
           const height = scene.clientHeight;
           overlay.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
-          const startX = dotRect.left + dotRect.width / 2 - sceneRect.left;
-          const startY = dotRect.top + dotRect.height / 2 - sceneRect.top;
+          const startX = markerRect.left + markerRect.width / 2 - sceneRect.left;
+          const startY = markerRect.top + markerRect.height / 2 - sceneRect.top;
           const endX = headingRect.left - sceneRect.left;
           const endY = headingRect.top + headingRect.height * 0.58 - sceneRect.top;
           const bend = Math.max(50, Math.abs(endX - startX) * 0.38);
@@ -596,6 +640,7 @@
             route.style.strokeDashoffset = String(1 - drawProgress);
             intro.style.opacity = String(1 - Math.min(1, progress / 0.53));
             intro.style.transform = `translateY(${-progress * 24}px)`;
+            mapWrap.style.opacity = String(0.65 - headingProgress * 0.33);
             document.getElementById("chapter-title-wrap").style.opacity = String(headingProgress);
             document.getElementById("chapter-title-wrap").style.transform = `translateY(${14 * (1 - headingProgress)}px)`;
             journey.dataset.progress = progress > 0.82 ? "complete" : "drawing";
