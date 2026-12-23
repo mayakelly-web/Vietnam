@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2efe7">
-    <meta name="description" content="Nature Based: A brief narrative of the parallel between Nature based solutions in urban areas and nature based living in rural areas of Vietnam.">
+    <meta name="description" content="Nature Based: A brief narrative of the parallel between Nature based solutions in urban areas and nature based living in rural areas of Northern Vietnam.">
     <title>Nature Based — Vietnam</title>
     <style>
       :root {
@@ -38,21 +38,6 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      .topbar {
-        position: absolute;
-        z-index: 4;
-        top: 0;
-        left: 0;
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 5.2vw;
-        color: var(--ink);
-      }
-
-      .wordmark,
-      .topbar-note,
       .eyebrow,
       .map-caption,
       .chapter-index,
@@ -63,27 +48,6 @@
         letter-spacing: 0.16em;
         line-height: 1.5;
         text-transform: uppercase;
-      }
-
-      .wordmark {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 6px;
-        letter-spacing: 0.1em;
-      }
-
-      .wordmark-mark {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--nature);
-      }
-
-      .topbar-note {
-        color: var(--muted);
-        font-size: 5px;
-        letter-spacing: 0.1em;
       }
 
       .journey {
@@ -169,6 +133,22 @@
         line-height: 1.35;
       }
 
+      .hero-image {
+        display: block;
+        width: 100%;
+        height: min(34svh, 310px);
+        object-fit: cover;
+        object-position: center bottom;
+      }
+
+      .hero-images {
+        display: grid;
+        width: clamp(564px, 60vw, 744px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 10px;
+      }
+
       h1 em,
       .chapter-title em {
         color: var(--ink);
@@ -193,6 +173,14 @@
         opacity: 0.65;
         pointer-events: none;
         transition: opacity 500ms ease;
+      }
+
+      #ha-giang-map-wrap {
+        opacity: 0;
+      }
+
+      #bai-tu-long-map-wrap {
+        opacity: 0;
       }
 
       .map {
@@ -329,14 +317,81 @@
         position: relative;
         z-index: 2;
         min-height: 100svh;
-        padding: 15vh 11.5% 12vh;
-        overflow: hidden;
+        padding: 15vh 11.5% 20vh;
+        overflow: visible;
         isolation: isolate;
         background: rgb(233 231 222 / 58%);
       }
 
       .chapter::before {
         opacity: 0.1;
+      }
+
+      .methodology {
+        padding: 15vh 11.5% 20vh;
+        background: rgb(233 231 222 / 58%);
+      }
+
+      .methodology-title {
+        margin: 0 0 80px;
+        text-align: center;
+        font-family: var(--serif);
+        font-size: clamp(56px, 8vw, 112px);
+        font-weight: 400;
+        letter-spacing: -0.07em;
+        line-height: 0.95;
+      }
+
+      .methodology-content {
+        display: grid;
+        max-width: 1020px;
+        grid-template-columns: 320px 1fr;
+        column-gap: 8%;
+        margin: 0 auto;
+        align-items: start;
+      }
+
+      .methodology-images {
+        display: grid;
+        width: 260px;
+        justify-self: start;
+        gap: 24px;
+      }
+
+      .methodology-images .image-placeholder {
+        width: 100%;
+        aspect-ratio: auto;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+      }
+
+      .methodology-images .image-placeholder img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      .methodology-narrative {
+        max-width: 620px;
+        justify-self: start;
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .methodology-narrative p {
+        margin: 0 0 22px;
+      }
+
+      .methodology-narrative ol {
+        margin: 0 0 22px;
+        padding-left: 22px;
+      }
+
+      .methodology-narrative li {
+        margin-bottom: 6px;
       }
 
       .chapter-content {
@@ -390,22 +445,175 @@
         line-height: 1.8;
       }
 
-      .chapter-footer {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        max-width: 1020px;
-        justify-content: space-between;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
-        margin: 0 auto;
+      .hanoi-feature {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 48px;
+        column-gap: 10%;
+        align-items: center;
+        margin-top: 32px;
       }
 
-      .chapter-footer span {
+      .image-placeholder {
+        display: grid;
+        aspect-ratio: 4 / 3;
+        place-items: center;
+        border: 1px solid var(--line);
+        background: rgb(242 239 231 / 55%);
         color: var(--muted);
         font-size: 9px;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
+      }
+
+      .hanoi-feature blockquote {
+        max-width: 450px;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(40px, 5.4vw, 70px);
+        font-weight: 400;
+        letter-spacing: -0.06em;
+        line-height: 1.02;
+      }
+
+      .hanoi-feature .quote-placeholder-1,
+      .hanoi-feature .quote-placeholder-2,
+      .hanoi-feature .quote-placeholder-3,
+      .hanoi-feature .quote-placeholder-4,
+      .hanoi-feature .quote-placeholder-5 {
+        max-width: 100%;
+        font-size: clamp(22px, 2.2vw, 32px);
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+      }
+
+      .hanoi-feature .image-placeholder-1 {
+        grid-column: 1;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+      }
+
+      .hanoi-feature .image-placeholder-1 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hanoi-feature .image-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hanoi-feature .image-pair img {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .hanoi-feature .image-placeholder-3,
+      .hanoi-feature .image-placeholder-4,
+      .hanoi-feature .image-placeholder-5 {
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+      }
+
+      .hanoi-feature .image-placeholder-3 img,
+      .hanoi-feature .image-placeholder-4 img,
+      .hanoi-feature .image-placeholder-5 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hanoi-feature .image-placeholder-2 {
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+      }
+
+      .hanoi-feature .image-placeholder-2 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hanoi-feature .quote-placeholder-1,
+      .hanoi-feature .image-placeholder-2 {
+        grid-column: 2;
+      }
+
+      .hanoi-feature .quote-placeholder-2 {
+        grid-column: 1;
+      }
+
+      .hanoi-feature .quote-placeholder-3,
+      .hanoi-feature .image-placeholder-4 {
+        grid-column: 2;
+      }
+
+      .hanoi-feature .image-placeholder-3,
+      .hanoi-feature .quote-placeholder-4 {
+        grid-column: 1;
+      }
+
+      .hanoi-feature .image-placeholder-5 {
+        grid-column: 1;
+      }
+
+      .hanoi-feature .quote-placeholder-5 {
+        grid-column: 2;
+      }
+
+      .hanoi-feature .quote-attribution {
+        display: block;
+        margin-top: 10px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-style: italic;
+        letter-spacing: 0;
+        line-height: 1.4;
+      }
+
+      .hanoi-feature .image-placeholder-3,
+      .hanoi-feature .image-placeholder-4 {
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      #walking-tours .image-placeholder-3 {
+        aspect-ratio: 3 / 4;
+      }
+
+      #walking-tours .image-placeholder-3 img,
+      #bai-tu-long .image-placeholder-2 img {
+        object-fit: contain;
+        object-position: center;
+      }
+
+      #bai-tu-long .image-placeholder-2 {
+        aspect-ratio: 3 / 4;
+      }
+
+      #ha-giang .hanoi-feature .image-placeholder-2,
+      #ha-giang .hanoi-feature .image-placeholder-3,
+      #ha-giang .hanoi-feature .image-placeholder-4,
+      #ha-giang .hanoi-feature .image-placeholder-5 {
+        aspect-ratio: 3 / 4;
+      }
+
+      #ha-giang .hanoi-feature .image-placeholder img {
+        object-fit: contain;
+        object-position: center;
       }
 
       @keyframes cue {
@@ -414,16 +622,6 @@
       }
 
       @media (max-width: 700px) {
-        .topbar {
-          padding: 10px 7vw;
-        }
-
-        .topbar-note {
-          max-width: 130px;
-          font-size: 5px;
-          text-align: right;
-        }
-
         .journey {
           height: 165svh;
         }
@@ -450,6 +648,16 @@
         .hero-description {
           max-width: 320px;
           font-size: 18px;
+        }
+
+        .hero-image {
+          height: min(27svh, 220px);
+        }
+
+        .hero-images {
+          width: min(372px, 100%);
+          gap: 8px;
+          margin-top: 8px;
         }
 
         .intro-description {
@@ -485,7 +693,7 @@
 
         .chapter {
           min-height: 100svh;
-          padding: 13vh 8% 8vh;
+          padding: 13vh 8% 14vh;
         }
 
         .chapter-content {
@@ -502,9 +710,64 @@
           padding-top: 16px;
         }
 
-        .chapter-footer span {
-          font-size: 8px;
+        .hanoi-feature {
+          grid-column: 1;
+          grid-template-columns: 1fr;
+          gap: 24px;
+          margin-top: 32px;
         }
+
+        .hanoi-feature blockquote {
+          max-width: 350px;
+          font-size: clamp(38px, 10vw, 56px);
+        }
+
+        .hanoi-feature .quote-placeholder-1,
+        .hanoi-feature .quote-placeholder-2,
+        .hanoi-feature .quote-placeholder-3,
+        .hanoi-feature .quote-placeholder-4,
+        .hanoi-feature .quote-placeholder-5 {
+          max-width: 350px;
+          font-size: clamp(20px, 5.5vw, 28px);
+          line-height: 1.25;
+        }
+
+        .hanoi-feature .image-placeholder-1,
+        .hanoi-feature .quote-placeholder-1,
+        .hanoi-feature .quote-placeholder-2,
+        .hanoi-feature .image-placeholder-2,
+        .hanoi-feature .image-placeholder-3,
+        .hanoi-feature .quote-placeholder-3,
+        .hanoi-feature .quote-placeholder-4,
+        .hanoi-feature .image-placeholder-4,
+        .hanoi-feature .image-placeholder-5,
+        .hanoi-feature .quote-placeholder-5 {
+          grid-column: 1;
+        }
+
+        .methodology {
+          padding: 13vh 8% 14vh;
+        }
+
+        .methodology-title {
+          margin-bottom: 48px;
+          font-size: clamp(48px, 13vw, 72px);
+        }
+
+        .methodology-content {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .methodology-images {
+          width: min(260px, 82%);
+        }
+
+        .methodology-narrative {
+          max-width: 100%;
+          font-size: 15px;
+        }
+
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -523,28 +786,24 @@
     </style>
   </head>
   <body>
-    <header class="topbar">
-      <div class="wordmark"><span class="wordmark-mark" aria-hidden="true"></span> Fieldnotes / Vietnam</div>
-      <div class="topbar-note">A Michael P. Metcalf Memorial Fund and Christine T. Grinavic Adventurer's Fund Project</div>
-    </header>
-
     <main>
       <section class="journey" id="journey" aria-label="Journey from the map to Hanoi">
         <div class="scene" id="scene">
           <div class="intro-copy" id="intro-copy">
-            <p class="eyebrow">Ha Noi · Sa Pa · Ha Giang </p>
-            <h1><span class="hero-title">Nature Based:</span><br><span class="hero-description">A brief narrative of the parallel between<br>Nature based solutions in urban areas<br>and nature based living in rural areas of Vietnam.</span></h1>
+            <p class="eyebrow">Ha Noi · Bai Tu Long · Ha Giang </p>
+            <h1><span class="hero-title">Nature Based:</span><br><span class="hero-description">Nature based solutions in urban areas<br>and nature based living in rural areas of Northern Vietnam.</span></h1>
+            <div class="hero-images">
+              <img class="hero-image" src="Images/HagiangRiver.jpg" alt="River winding through Ha Giang">
+              <img class="hero-image" src="Images/kayak.jpg" alt="Kayak in Vietnam">
+              <img class="hero-image" src="Images/pomelo.jpg" alt="Pomelo in Vietnam">
+            </div>
           </div>
 
-          <div class="map-wrap" id="map-wrap" aria-label="Map of Vietnam with five destinations labeled">
+          <div class="map-wrap" id="map-wrap" aria-label="Map of Vietnam with four destinations labeled">
             <svg class="map" viewBox="0 0 440 760" role="img" aria-labelledby="map-title map-description">
               <title id="map-title">Vietnam</title>
-              <desc id="map-description">Outline map of Vietnam marking Sa Pa, Ha Giang, Bai Tu Long Bay, Hanoi, and Ninh Binh.</desc>
+              <desc id="map-description">Outline map of Vietnam marking Ha Giang, Bai Tu Long Bay, and Hanoi.</desc>
               <path class="map-land" d="M 65.0 78.6 L 66.5 81.9 L 69.2 84.1 L 69.8 85.8 L 72.7 87.5 L 73.7 89.0 L 75.4 89.6 L 75.6 90.4 L 77.9 91.4 L 78.4 93.4 L 81.7 95.0 L 80.4 96.1 L 81.2 97.6 L 85.6 100.3 L 86.1 102.3 L 87.3 102.7 L 87.8 105.9 L 87.3 108.1 L 88.8 111.5 L 92.1 111.2 L 95.1 108.1 L 94.3 104.2 L 95.0 103.1 L 96.4 103.5 L 96.9 109.1 L 100.0 108.7 L 101.5 107.7 L 102.3 114.7 L 97.7 119.9 L 97.4 121.5 L 99.8 120.4 L 98.3 124.1 L 98.1 126.7 L 95.7 127.2 L 94.8 129.0 L 98.4 129.7 L 99.1 130.9 L 98.4 132.6 L 99.9 133.4 L 101.6 137.3 L 104.5 138.2 L 107.6 144.4 L 111.6 144.7 L 113.7 147.7 L 115.5 147.7 L 120.2 149.6 L 121.6 149.4 L 123.4 147.8 L 124.9 150.6 L 128.4 151.4 L 132.0 153.6 L 132.5 155.0 L 133.7 155.1 L 135.4 154.9 L 135.4 153.0 L 137.8 150.5 L 138.1 148.0 L 139.2 146.0 L 143.0 144.7 L 148.6 144.4 L 150.7 141.4 L 152.0 141.5 L 152.9 142.3 L 156.3 143.0 L 157.5 144.4 L 159.5 144.1 L 161.3 146.8 L 165.3 149.7 L 167.4 150.3 L 168.9 153.3 L 171.8 153.0 L 173.0 154.6 L 174.4 155.1 L 174.2 157.0 L 172.0 157.3 L 168.8 160.8 L 163.3 163.3 L 163.4 165.2 L 164.5 166.0 L 164.8 167.7 L 168.0 168.5 L 170.9 166.2 L 174.1 165.4 L 174.9 163.7 L 176.0 163.5 L 178.3 166.2 L 174.5 168.3 L 174.4 173.7 L 177.9 175.3 L 181.4 175.8 L 184.8 178.0 L 187.5 177.6 L 190.6 180.5 L 188.1 182.5 L 184.5 187.2 L 182.8 193.3 L 178.0 195.5 L 175.7 198.2 L 175.6 199.6 L 174.3 200.6 L 169.9 201.6 L 166.0 199.3 L 164.0 197.3 L 162.4 197.3 L 161.0 198.5 L 158.3 197.2 L 156.7 197.1 L 154.1 197.7 L 153.0 199.2 L 149.5 198.4 L 148.9 200.3 L 151.1 203.7 L 151.7 206.6 L 149.7 208.1 L 149.6 209.9 L 145.3 211.1 L 144.3 212.7 L 141.2 214.8 L 143.3 215.8 L 144.7 217.7 L 149.9 218.3 L 155.2 219.9 L 156.3 223.1 L 159.1 223.6 L 164.1 226.2 L 166.7 229.3 L 168.5 228.5 L 170.4 229.6 L 171.9 232.4 L 180.4 238.2 L 183.7 238.8 L 187.2 238.2 L 188.6 240.4 L 191.8 240.5 L 195.3 241.9 L 196.3 241.5 L 199.7 244.5 L 199.8 245.3 L 197.6 246.0 L 196.7 247.4 L 195.4 253.0 L 199.3 255.8 L 199.1 258.1 L 201.6 259.3 L 202.3 260.9 L 203.9 261.8 L 205.1 260.9 L 205.7 264.4 L 208.0 265.5 L 209.5 265.1 L 211.0 263.3 L 212.6 263.8 L 213.5 266.8 L 216.4 269.0 L 216.4 271.6 L 219.2 273.0 L 217.8 277.1 L 220.5 279.1 L 220.7 281.2 L 222.5 283.0 L 224.2 286.9 L 225.4 286.8 L 228.6 288.8 L 236.5 298.0 L 244.0 304.6 L 246.0 305.2 L 246.9 304.5 L 246.8 303.4 L 248.1 303.5 L 249.5 306.2 L 248.5 307.0 L 253.0 312.8 L 254.0 316.2 L 258.8 317.7 L 258.6 319.4 L 257.5 320.3 L 259.2 322.1 L 258.8 328.3 L 259.6 332.0 L 262.2 334.7 L 263.3 334.5 L 264.3 335.7 L 263.2 337.0 L 264.4 340.4 L 267.6 342.1 L 268.8 341.1 L 269.0 339.8 L 270.5 339.3 L 271.8 336.8 L 272.8 336.9 L 273.6 337.7 L 273.4 341.5 L 277.3 345.3 L 277.1 346.9 L 282.9 346.9 L 285.1 348.5 L 285.3 351.8 L 286.1 353.1 L 287.2 353.9 L 289.5 353.9 L 293.2 357.5 L 298.8 357.0 L 299.4 359.3 L 296.7 365.1 L 293.4 365.3 L 288.7 367.7 L 288.0 371.5 L 290.3 372.2 L 291.2 373.8 L 290.5 375.6 L 291.2 376.6 L 294.2 377.6 L 295.7 382.4 L 299.7 382.6 L 302.0 384.0 L 302.1 385.8 L 303.1 386.7 L 306.3 386.0 L 305.6 388.4 L 307.1 390.7 L 306.2 391.7 L 306.6 394.2 L 305.4 395.3 L 306.4 397.2 L 305.6 400.4 L 306.3 402.4 L 302.6 402.2 L 299.8 403.9 L 300.4 406.2 L 304.4 409.2 L 304.3 411.0 L 301.5 414.0 L 302.9 414.8 L 302.5 416.5 L 303.8 417.3 L 303.5 419.6 L 301.9 425.3 L 301.0 426.1 L 300.9 428.4 L 296.8 433.2 L 296.4 439.0 L 293.7 443.6 L 295.7 444.8 L 294.9 447.0 L 295.8 448.8 L 298.5 448.6 L 299.5 451.8 L 298.8 453.8 L 299.6 454.4 L 298.9 457.8 L 302.4 459.8 L 305.9 469.1 L 306.5 476.5 L 300.3 491.3 L 300.8 493.1 L 300.1 494.2 L 300.8 495.8 L 300.3 497.1 L 303.1 500.6 L 303.2 505.1 L 304.0 506.2 L 304.3 509.2 L 303.9 515.3 L 302.4 518.7 L 302.6 520.7 L 300.1 522.0 L 297.3 525.3 L 293.1 521.8 L 285.5 524.0 L 284.7 525.5 L 282.1 527.8 L 280.7 530.5 L 278.4 532.1 L 276.0 533.4 L 268.6 532.9 L 267.7 535.3 L 265.9 537.5 L 263.4 537.1 L 262.8 538.0 L 258.0 537.3 L 256.2 537.6 L 254.1 536.9 L 252.7 537.5 L 255.0 542.0 L 254.2 542.5 L 254.4 543.9 L 253.4 545.7 L 254.8 550.8 L 254.3 551.1 L 251.8 549.8 L 248.0 550.1 L 242.8 547.3 L 239.7 547.5 L 236.5 546.1 L 235.3 546.7 L 235.3 548.4 L 233.9 549.7 L 233.9 550.7 L 232.3 551.9 L 229.1 550.6 L 226.3 553.1 L 226.5 555.0 L 229.3 556.2 L 229.3 559.7 L 230.4 561.0 L 229.2 562.2 L 228.8 567.4 L 230.5 568.0 L 230.9 570.0 L 232.1 571.3 L 235.0 571.9 L 236.0 574.1 L 239.4 577.2 L 241.1 575.9 L 243.1 578.4 L 243.7 581.5 L 241.4 581.2 L 241.0 583.7 L 243.2 589.6 L 241.8 588.6 L 237.7 588.5 L 232.3 584.1 L 232.7 585.4 L 231.7 586.3 L 231.8 587.3 L 228.0 586.3 L 228.7 584.6 L 224.8 579.0 L 222.5 579.1 L 219.1 581.2 L 214.1 582.4 L 212.0 582.5 L 209.6 581.5 L 205.4 586.5 L 202.7 585.0 L 197.2 583.6 L 195.2 583.8 L 195.7 582.2 L 195.1 581.9 L 193.2 583.2 L 191.9 585.5 L 193.1 589.8 L 194.6 591.1 L 194.7 592.8 L 188.3 596.5 L 184.9 601.2 L 172.9 600.9 L 168.6 606.4 L 168.0 605.5 L 165.9 605.6 L 165.9 607.8 L 168.1 608.4 L 169.4 612.0 L 170.6 611.7 L 172.1 613.6 L 172.4 616.0 L 171.6 617.1 L 172.3 617.7 L 174.7 618.3 L 176.3 615.5 L 178.9 614.1 L 182.4 616.5 L 185.2 620.4 L 188.5 620.0 L 190.8 621.0 L 195.3 626.5 L 194.8 627.3 L 193.4 626.7 L 192.2 627.2 L 188.3 630.7 L 186.2 630.9 L 183.8 638.9 L 182.0 670.7 L 180.8 676.2 L 182.5 678.7 L 186.2 677.2 L 184.9 679.5 L 181.7 680.9 L 181.1 681.9 L 181.4 684.0 L 178.1 684.4 L 178.1 685.1 L 179.1 686.4 L 182.7 687.7 L 185.1 687.8 L 195.8 684.6 L 199.7 679.6 L 202.3 678.9 L 204.6 676.9 L 207.1 673.2 L 208.1 669.3 L 210.3 666.7 L 215.6 663.2 L 231.9 656.2 L 241.5 653.3 L 242.9 652.0 L 243.1 649.3 L 247.1 645.4 L 247.6 642.5 L 248.7 642.5 L 252.1 645.0 L 256.4 644.2 L 258.7 642.6 L 259.8 640.7 L 260.2 635.4 L 263.9 632.2 L 264.8 630.0 L 263.3 626.8 L 263.6 625.9 L 269.6 619.6 L 269.6 618.0 L 268.0 616.3 L 268.3 615.0 L 269.8 615.0 L 268.0 612.5 L 269.0 611.0 L 268.9 608.1 L 274.0 608.5 L 277.6 606.7 L 277.8 604.4 L 280.2 603.7 L 282.3 605.2 L 283.7 605.3 L 283.1 606.6 L 281.4 607.7 L 282.5 609.9 L 285.6 607.1 L 288.2 606.9 L 290.0 607.6 L 293.0 604.6 L 297.9 603.7 L 299.3 602.2 L 301.8 601.8 L 304.3 598.9 L 312.1 595.8 L 316.3 592.8 L 322.3 593.3 L 323.3 592.2 L 324.6 587.1 L 326.8 584.1 L 331.7 582.5 L 333.9 582.6 L 335.5 584.1 L 336.4 582.4 L 337.4 582.5 L 338.8 578.9 L 340.9 579.2 L 343.5 577.8 L 346.0 573.3 L 351.1 572.0 L 353.8 573.0 L 355.1 571.5 L 355.4 569.5 L 357.7 566.6 L 361.6 565.7 L 363.3 566.7 L 366.2 565.6 L 367.4 564.4 L 366.8 558.9 L 367.8 556.7 L 367.7 555.1 L 370.4 554.5 L 372.3 555.7 L 373.2 553.2 L 374.0 552.9 L 374.3 550.6 L 377.1 547.9 L 374.9 545.3 L 374.7 542.5 L 376.8 541.7 L 377.4 542.6 L 376.5 543.2 L 377.1 543.5 L 378.9 542.0 L 378.0 539.7 L 379.3 538.5 L 376.6 535.9 L 375.3 532.1 L 376.3 529.7 L 375.4 528.7 L 375.9 527.9 L 377.2 528.2 L 375.6 526.7 L 375.3 524.5 L 377.3 523.1 L 375.5 521.1 L 375.3 519.2 L 373.9 518.2 L 374.0 517.0 L 375.4 516.8 L 376.5 518.9 L 377.7 519.1 L 378.7 520.5 L 379.8 520.4 L 381.6 518.6 L 379.5 516.9 L 379.9 514.3 L 378.8 514.8 L 376.8 513.0 L 377.3 510.2 L 375.7 510.8 L 375.1 508.5 L 376.6 505.9 L 381.7 501.7 L 383.0 505.0 L 381.4 506.9 L 382.0 507.7 L 384.4 506.6 L 383.8 508.7 L 385.7 511.2 L 385.7 508.6 L 387.1 507.4 L 384.9 506.3 L 385.0 505.4 L 383.5 504.1 L 382.6 500.1 L 385.3 497.6 L 386.0 497.7 L 385.6 498.8 L 386.7 497.5 L 385.9 495.0 L 380.4 487.7 L 379.5 485.7 L 380.7 484.5 L 379.8 482.5 L 380.6 480.0 L 379.4 478.4 L 379.5 476.7 L 377.7 476.2 L 376.8 474.9 L 377.2 471.2 L 378.1 470.8 L 379.0 471.8 L 378.0 473.3 L 378.6 473.9 L 379.9 473.8 L 381.1 471.7 L 379.8 471.3 L 379.8 469.4 L 378.6 468.4 L 379.4 467.2 L 376.5 463.7 L 377.8 462.5 L 376.6 461.2 L 376.7 458.4 L 379.0 459.3 L 379.8 458.8 L 380.1 453.6 L 377.8 452.1 L 377.9 448.2 L 375.7 443.1 L 376.6 442.1 L 375.1 439.4 L 375.6 437.8 L 372.8 432.6 L 372.0 428.5 L 369.7 423.6 L 369.6 419.8 L 370.3 418.5 L 366.1 411.1 L 362.4 400.9 L 362.5 395.6 L 363.4 395.5 L 364.2 393.8 L 361.7 392.5 L 360.8 388.6 L 359.9 388.6 L 359.0 386.2 L 357.7 385.7 L 357.7 386.8 L 356.6 387.4 L 355.3 386.9 L 352.5 381.7 L 351.0 382.1 L 348.7 380.3 L 342.8 371.8 L 340.5 365.5 L 339.3 365.2 L 335.5 361.5 L 333.7 357.7 L 333.9 356.4 L 337.0 355.6 L 337.7 354.9 L 337.3 354.3 L 335.3 354.4 L 333.4 353.5 L 332.5 354.4 L 333.3 355.6 L 332.5 356.5 L 331.4 356.9 L 329.3 356.2 L 328.8 353.6 L 331.2 351.0 L 327.0 350.2 L 323.7 345.4 L 323.5 346.6 L 322.8 346.7 L 318.1 343.9 L 309.4 336.7 L 300.5 331.3 L 289.3 322.5 L 284.2 316.8 L 283.4 312.1 L 277.4 308.5 L 267.0 300.3 L 262.8 295.6 L 255.0 282.3 L 254.3 277.8 L 255.8 275.7 L 257.8 274.9 L 253.9 269.7 L 253.7 266.9 L 252.8 266.8 L 252.5 267.8 L 249.9 266.9 L 246.3 262.7 L 241.7 259.9 L 238.5 258.9 L 233.4 254.1 L 232.3 251.2 L 230.3 250.3 L 226.5 244.3 L 224.9 239.3 L 221.8 234.0 L 219.0 232.7 L 217.8 229.2 L 219.0 224.9 L 222.7 223.7 L 223.2 218.5 L 227.2 214.2 L 226.8 213.1 L 225.8 212.7 L 225.5 211.1 L 226.5 209.5 L 226.6 203.7 L 227.3 202.9 L 227.5 200.1 L 229.0 197.4 L 230.9 196.9 L 232.1 195.0 L 234.3 187.6 L 236.1 186.7 L 238.3 187.9 L 241.4 186.8 L 244.4 184.8 L 249.2 178.9 L 253.0 175.9 L 255.3 175.1 L 257.9 174.9 L 259.1 175.9 L 260.4 175.2 L 261.8 172.2 L 260.1 168.0 L 261.3 165.2 L 261.0 162.7 L 260.0 161.1 L 260.7 159.2 L 263.9 157.0 L 266.3 153.6 L 268.4 153.3 L 269.5 154.8 L 270.3 154.5 L 267.9 150.0 L 268.6 149.3 L 271.5 149.9 L 274.1 149.0 L 272.5 147.0 L 273.5 144.9 L 277.9 143.7 L 278.5 142.7 L 282.0 142.6 L 285.5 143.9 L 287.9 143.3 L 289.9 141.3 L 294.7 141.2 L 296.5 139.0 L 301.8 135.6 L 305.8 130.4 L 302.7 131.5 L 301.3 129.7 L 302.1 128.1 L 306.0 127.7 L 308.1 124.2 L 311.6 122.9 L 313.7 119.6 L 314.8 119.6 L 315.6 120.9 L 317.4 119.8 L 318.2 120.5 L 318.0 121.8 L 315.4 124.2 L 315.9 125.4 L 317.7 124.4 L 319.9 124.2 L 321.9 123.1 L 322.2 121.5 L 320.7 122.8 L 318.2 122.8 L 318.3 122.3 L 320.5 121.7 L 323.2 118.0 L 324.6 117.2 L 324.5 115.1 L 320.3 115.2 L 317.9 113.4 L 317.4 112.0 L 314.6 111.5 L 308.3 113.7 L 303.6 113.4 L 301.7 114.3 L 300.8 114.2 L 299.3 111.4 L 298.0 111.6 L 295.1 114.2 L 294.4 113.6 L 293.9 110.3 L 291.8 107.9 L 288.9 109.3 L 282.8 105.1 L 278.7 103.6 L 278.7 102.9 L 281.1 100.5 L 278.6 98.2 L 277.2 99.5 L 276.4 99.4 L 274.9 97.4 L 270.9 97.4 L 268.0 95.9 L 265.5 97.5 L 265.0 96.0 L 266.0 92.0 L 265.0 90.5 L 265.6 89.5 L 264.4 88.3 L 265.6 86.3 L 263.6 81.5 L 259.4 81.0 L 260.5 79.4 L 259.5 78.2 L 259.5 76.4 L 260.4 75.1 L 261.5 69.8 L 263.3 70.9 L 265.8 70.7 L 269.0 63.0 L 271.5 61.0 L 267.3 59.3 L 266.0 57.2 L 264.4 57.0 L 263.3 58.0 L 261.5 55.7 L 257.6 54.6 L 256.4 56.3 L 251.3 57.4 L 249.8 58.4 L 245.8 57.4 L 244.6 54.0 L 241.7 52.4 L 235.6 52.5 L 234.8 52.7 L 234.4 54.4 L 228.7 54.9 L 227.7 53.2 L 222.6 49.5 L 215.4 48.6 L 216.0 45.4 L 215.5 44.7 L 212.0 42.1 L 210.3 39.2 L 207.7 38.5 L 204.6 35.0 L 202.0 37.2 L 200.5 40.3 L 198.5 39.6 L 196.2 41.0 L 193.3 40.9 L 190.5 43.1 L 189.3 43.1 L 187.8 44.9 L 186.4 44.3 L 185.1 46.4 L 182.2 47.1 L 182.7 51.1 L 184.1 53.8 L 183.3 55.1 L 180.1 56.8 L 178.7 59.2 L 173.8 60.0 L 172.3 58.7 L 170.2 59.5 L 167.9 61.9 L 162.4 65.7 L 157.9 62.8 L 157.7 59.1 L 151.3 60.6 L 147.9 64.9 L 145.7 73.6 L 142.3 72.0 L 139.0 69.3 L 131.8 61.7 L 130.1 61.5 L 127.2 65.1 L 127.6 67.8 L 125.6 69.6 L 122.3 66.9 L 121.5 63.1 L 117.8 60.7 L 116.5 60.7 L 115.0 62.9 L 114.6 65.8 L 113.8 66.8 L 110.7 67.7 L 109.2 69.1 L 110.2 71.8 L 107.5 73.7 L 105.8 74.0 L 105.6 75.8 L 104.2 76.3 L 99.0 74.1 L 95.8 69.1 L 89.5 65.4 L 87.3 65.5 L 85.3 64.2 L 84.2 64.3 L 84.2 65.0 L 81.6 62.4 L 80.5 62.1 L 78.8 63.0 L 76.1 66.3 L 76.5 67.9 L 75.8 69.5 L 70.2 75.1 L 69.6 76.1 L 70.4 76.9 L 70.2 77.9 L 66.1 77.3 L 65.0 78.6 Z"/>
-              <g aria-label="Sa Pa">
-                <circle class="map-marker" cx="151" cy="82" r="4"/>
-                <text class="map-label" x="144" y="77" text-anchor="end">SA PA</text>
-              </g>
               <g aria-label="Ha Giang">
                 <circle class="map-marker" cx="190" cy="60" r="4"/>
                 <text class="map-label" x="198" y="57">HA GIANG</text>
@@ -557,10 +816,6 @@
                 <circle class="map-marker" id="hanoi-dot" cx="228" cy="139" r="4"/>
                 <text class="map-label" x="236" y="136">HANOI</text>
               </g>
-              <g aria-label="Ninh Binh">
-                <circle class="map-marker" cx="232" cy="174" r="4"/>
-                <text class="map-label" x="225" y="180" text-anchor="end">NINH BINH</text>
-              </g>
             </svg>
             <div class="map-caption">Boundary data: geoBoundaries · CC BY 4.0</div>
           </div>
@@ -570,7 +825,6 @@
           </svg>
 
           <div class="chapter-title-wrap" id="chapter-title-wrap">
-            <p class="chapter-index">01 / The city</p>
             <h2 class="chapter-title" id="chapter-title">Ha<span>no</span>i<em>.</em></h2>
           </div>
 
@@ -581,19 +835,262 @@
       <section class="chapter" id="hanoi" aria-labelledby="narrative-title">
         <div class="chapter-content">
           <div class="chapter-heading">
-            <p class="eyebrow">01 / Hanoi</p>
-            <h2 id="narrative-title">A city shaped by its <em>people.</em></h2>
-            <p class="chapter-meta">The Red River Delta · Northern Vietnam</p>
+            <p class="eyebrow">01 / Hanoi University of Science and Technology</p>
+            <h2 id="narrative-title">“Finding sustainable solutions <em>that might actually work.</em>”</h2>
           </div>
           <div class="narrative">
-            <p>Every place holds the possibility of a different future. In Hanoi, that future begins with the people who know its rhythms best.</p>
-            <p class="placeholder-note">Narrative placeholder — add the Hanoi story, community voices, and details of the sustainable intervention here.</p>
+            <p>The International Centre for Environmental Management (ICEM) partnered with Hanoi University of Science and Technology to explore sustainable solutions for urban environmental challenges.</p>
+            <p class="placeholder-note">The project involved experimental infrastructure implemented at a small scale on the University's campus. While these case studies were not intended to have any immediate widespread impact, their small scale and location on a university campus were intentionally designed to inspire future projects on an approachable scale. In the words of the report: "The vision for Hanoi University of Civil Engineering (HUCE) is to model how nature-based solutions (NbS) can improve functioning of existing infrastructure, and deliver improved outcomes responding to heat, water management and accessibility to a heavily built up area on campus."</p>
+          </div>
+          <div class="hanoi-feature">
+            <div class="image-placeholder image-placeholder-1" role="img" aria-label="Greenwall">
+              <img src="Images/Greenwall.jpg" alt="Greenwall">
+            </div>
+            <blockquote class="quote-placeholder-1">
+              “Our aim is to combine green infrastructure and hard infrastructure so that green works. We are trying to bring together all of the stakeholders to find sustainable solutions.”
+              <cite class="quote-attribution">- Sam Dickens (ICEM)</cite>
+            </blockquote>
+            <blockquote class="quote-placeholder-2">
+              “I grew up by the river but now a lot of our city is concrete. When you have nature, you think with nature. When you think with nature, you think about how to build with it.”
+              <cite class="quote-attribution">- Le Nam Phong (Hanoi University of Science and Technology)</cite>
+            </blockquote>
+            <div class="image-placeholder image-placeholder-2" role="img" aria-label="Le Nam Phong">
+              <img src="Images/LeNamPhong.jpg" alt="Le Nam Phong">
+            </div>
+            <div class="image-placeholder image-placeholder-3" role="img" aria-label="Campus oasis">
+              <img src="Images/oasis.jpg" alt="Campus oasis">
+            </div>
+            <blockquote class="quote-placeholder-3">
+              “This area has become an oasis in our university. Students see the green and become happy.”
+              <cite class="quote-attribution">- Le Nam Phong</cite>
+            </blockquote>
+            <blockquote class="quote-placeholder-4">
+              “Our hope is that after graduating, our students will apply these nature based solutions to practice. It's small but it's important.”
+              <cite class="quote-attribution">- Nguyen Cao Lanh (HUCE)</cite>
+            </blockquote>
+            <div class="image-placeholder image-placeholder-4" role="img" aria-label="Teaching">
+              <img src="Images/teaching.jpg" alt="Teaching at HUCE">
+            </div>
           </div>
         </div>
-        <footer class="chapter-footer">
-          <span>Nature Based</span>
-          <span>Next stop · Ha Giang Loop</span>
-        </footer>
+      </section>
+
+      <section class="chapter" id="walking-tours" aria-labelledby="walking-tours-title">
+        <div class="chapter-content">
+          <div class="chapter-heading">
+            <p class="eyebrow">02 / Walking tours of Hanoi</p>
+            <h2 id="walking-tours-title">Hanoi: “<em>a city of resistance.</em>”</h2>
+          </div>
+          <div class="narrative">
+            <p>Through an official historical walking tour and “hidden histories” walking tour, I was able to see the city through the eyes of two different local tour guides.</p>
+            <p class="placeholder-note">While these walking tours did not officially focus on sustainability in Hanoi, they gave me a better context through which to view the city. I began to develop what one local called “tunnel vision,” or the intentional observation of the city's residential alleys which are hidden in plain sight even in the most tourist-driven neighborhoods. I also began to appreciate the identity of Hanoi from their perspective, in the context of resistance to a history of constant imperial control. In that context, nature served as a source of pride, spirituality, and identity.</p>
+          </div>
+          <div class="hanoi-feature">
+            <div class="image-placeholder image-placeholder-1" role="img" aria-label="The Hanoi gate then and today">
+              <div class="image-pair">
+                <img src="Images/gate.jpeg" alt="Hanoi gate in the past">
+                <img src="Images/gatetoday.jpg" alt="Hanoi gate today">
+              </div>
+            </div>
+            <blockquote class="quote-placeholder-1">
+              “Now this area is totally changed. But the tree is still here. That is powerful to us.”
+              <cite class="quote-attribution">- Thien, an alternative tour guide</cite>
+            </blockquote>
+            <blockquote class="quote-placeholder-2">
+              “Vietnam is flexible. We are a culture made of many cultures.”
+              <cite class="quote-attribution">- Hannah, an official tour guide</cite>
+            </blockquote>
+            <div class="image-placeholder image-placeholder-2" role="img" aria-label="Statue">
+              <img src="Images/statue.jpg" alt="Statue in Hanoi">
+            </div>
+            <div class="image-placeholder image-placeholder-3" role="img" aria-label="Temple">
+              <img src="Images/temple.jpg" alt="Temple in Hanoi">
+            </div>
+            <blockquote class="quote-placeholder-3">
+              “We determine who we are by naming things for ourselves”
+              <cite class="quote-attribution">- Thien</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey" id="ha-giang-journey" aria-label="Journey from the map to Ha Giang">
+        <div class="scene" id="ha-giang-scene">
+          <div class="map-wrap" id="ha-giang-map-wrap" aria-label="Map of Vietnam with Ha Giang labeled">
+            <svg class="map" viewBox="0 0 440 760" role="img" aria-labelledby="ha-giang-map-title">
+              <title id="ha-giang-map-title">Ha Giang on the map of Vietnam</title>
+              <path class="map-land" d="M 65.0 78.6 L 66.5 81.9 L 69.2 84.1 L 69.8 85.8 L 72.7 87.5 L 73.7 89.0 L 75.4 89.6 L 75.6 90.4 L 77.9 91.4 L 78.4 93.4 L 81.7 95.0 L 80.4 96.1 L 81.2 97.6 L 85.6 100.3 L 86.1 102.3 L 87.3 102.7 L 87.8 105.9 L 87.3 108.1 L 88.8 111.5 L 92.1 111.2 L 95.1 108.1 L 94.3 104.2 L 95.0 103.1 L 96.4 103.5 L 96.9 109.1 L 100.0 108.7 L 101.5 107.7 L 102.3 114.7 L 97.7 119.9 L 97.4 121.5 L 99.8 120.4 L 98.3 124.1 L 98.1 126.7 L 95.7 127.2 L 94.8 129.0 L 98.4 129.7 L 99.1 130.9 L 98.4 132.6 L 99.9 133.4 L 101.6 137.3 L 104.5 138.2 L 107.6 144.4 L 111.6 144.7 L 113.7 147.7 L 115.5 147.7 L 120.2 149.6 L 121.6 149.4 L 123.4 147.8 L 124.9 150.6 L 128.4 151.4 L 132.0 153.6 L 132.5 155.0 L 133.7 155.1 L 135.4 154.9 L 135.4 153.0 L 137.8 150.5 L 138.1 148.0 L 139.2 146.0 L 143.0 144.7 L 148.6 144.4 L 150.7 141.4 L 152.0 141.5 L 152.9 142.3 L 156.3 143.0 L 157.5 144.4 L 159.5 144.1 L 161.3 146.8 L 165.3 149.7 L 167.4 150.3 L 168.9 153.3 L 171.8 153.0 L 173.0 154.6 L 174.4 155.1 L 174.2 157.0 L 172.0 157.3 L 168.8 160.8 L 163.3 163.3 L 163.4 165.2 L 164.5 166.0 L 164.8 167.7 L 168.0 168.5 L 170.9 166.2 L 174.1 165.4 L 174.9 163.7 L 176.0 163.5 L 178.3 166.2 L 174.5 168.3 L 174.4 173.7 L 177.9 175.3 L 181.4 175.8 L 184.8 178.0 L 187.5 177.6 L 190.6 180.5 L 188.1 182.5 L 184.5 187.2 L 182.8 193.3 L 178.0 195.5 L 175.7 198.2 L 175.6 199.6 L 174.3 200.6 L 169.9 201.6 L 166.0 199.3 L 164.0 197.3 L 162.4 197.3 L 161.0 198.5 L 158.3 197.2 L 156.7 197.1 L 154.1 197.7 L 153.0 199.2 L 149.5 198.4 L 148.9 200.3 L 151.1 203.7 L 151.7 206.6 L 149.7 208.1 L 149.6 209.9 L 145.3 211.1 L 144.3 212.7 L 141.2 214.8 L 143.3 215.8 L 144.7 217.7 L 149.9 218.3 L 155.2 219.9 L 156.3 223.1 L 159.1 223.6 L 164.1 226.2 L 166.7 229.3 L 168.5 228.5 L 170.4 229.6 L 171.9 232.4 L 180.4 238.2 L 183.7 238.8 L 187.2 238.2 L 188.6 240.4 L 191.8 240.5 L 195.3 241.9 L 196.3 241.5 L 199.7 244.5 L 199.8 245.3 L 197.6 246.0 L 196.7 247.4 L 195.4 253.0 L 199.3 255.8 L 199.1 258.1 L 201.6 259.3 L 202.3 260.9 L 203.9 261.8 L 205.1 260.9 L 205.7 264.4 L 208.0 265.5 L 209.5 265.1 L 211.0 263.3 L 212.6 263.8 L 213.5 266.8 L 216.4 269.0 L 216.4 271.6 L 219.2 273.0 L 217.8 277.1 L 220.5 279.1 L 220.7 281.2 L 222.5 283.0 L 224.2 286.9 L 225.4 286.8 L 228.6 288.8 L 236.5 298.0 L 244.0 304.6 L 246.0 305.2 L 246.9 304.5 L 246.8 303.4 L 248.1 303.5 L 249.5 306.2 L 248.5 307.0 L 253.0 312.8 L 254.0 316.2 L 258.8 317.7 L 258.6 319.4 L 257.5 320.3 L 259.2 322.1 L 258.8 328.3 L 259.6 332.0 L 262.2 334.7 L 263.3 334.5 L 264.3 335.7 L 263.2 337.0 L 264.4 340.4 L 267.6 342.1 L 268.8 341.1 L 269.0 339.8 L 270.5 339.3 L 271.8 336.8 L 272.8 336.9 L 273.6 337.7 L 273.4 341.5 L 277.3 345.3 L 277.1 346.9 L 282.9 346.9 L 285.1 348.5 L 285.3 351.8 L 286.1 353.1 L 287.2 353.9 L 289.5 353.9 L 293.2 357.5 L 298.8 357.0 L 299.4 359.3 L 296.7 365.1 L 293.4 365.3 L 288.7 367.7 L 288.0 371.5 L 290.3 372.2 L 291.2 373.8 L 290.5 375.6 L 291.2 376.6 L 294.2 377.6 L 295.7 382.4 L 299.7 382.6 L 302.0 384.0 L 302.1 385.8 L 303.1 386.7 L 306.3 386.0 L 305.6 388.4 L 307.1 390.7 L 306.2 391.7 L 306.6 394.2 L 305.4 395.3 L 306.4 397.2 L 305.6 400.4 L 306.3 402.4 L 302.6 402.2 L 299.8 403.9 L 300.4 406.2 L 304.4 409.2 L 304.3 411.0 L 301.5 414.0 L 302.9 414.8 L 302.5 416.5 L 303.8 417.3 L 303.5 419.6 L 301.9 425.3 L 301.0 426.1 L 300.9 428.4 L 296.8 433.2 L 296.4 439.0 L 293.7 443.6 L 295.7 444.8 L 294.9 447.0 L 295.8 448.8 L 298.5 448.6 L 299.5 451.8 L 298.8 453.8 L 299.6 454.4 L 298.9 457.8 L 302.4 459.8 L 305.9 469.1 L 306.5 476.5 L 300.3 491.3 L 300.8 493.1 L 300.1 494.2 L 300.8 495.8 L 300.3 497.1 L 303.1 500.6 L 303.2 505.1 L 304.0 506.2 L 304.3 509.2 L 303.9 515.3 L 302.4 518.7 L 302.6 520.7 L 300.1 522.0 L 297.3 525.3 L 293.1 521.8 L 285.5 524.0 L 284.7 525.5 L 282.1 527.8 L 280.7 530.5 L 278.4 532.1 L 276.0 533.4 L 268.6 532.9 L 267.7 535.3 L 265.9 537.5 L 263.4 537.1 L 262.8 538.0 L 258.0 537.3 L 256.2 537.6 L 254.1 536.9 L 252.7 537.5 L 255.0 542.0 L 254.2 542.5 L 254.4 543.9 L 253.4 545.7 L 254.8 550.8 L 254.3 551.1 L 251.8 549.8 L 248.0 550.1 L 242.8 547.3 L 239.7 547.5 L 236.5 546.1 L 235.3 546.7 L 235.3 548.4 L 233.9 549.7 L 233.9 550.7 L 232.3 551.9 L 229.1 550.6 L 226.3 553.1 L 226.5 555.0 L 229.3 556.2 L 229.3 559.7 L 230.4 561.0 L 229.2 562.2 L 228.8 567.4 L 230.5 568.0 L 230.9 570.0 L 232.1 571.3 L 235.0 571.9 L 236.0 574.1 L 239.4 577.2 L 241.1 575.9 L 243.1 578.4 L 243.7 581.5 L 241.4 581.2 L 241.0 583.7 L 243.2 589.6 L 241.8 588.6 L 237.7 588.5 L 232.3 584.1 L 232.7 585.4 L 231.7 586.3 L 231.8 587.3 L 228.0 586.3 L 228.7 584.6 L 224.8 579.0 L 222.5 579.1 L 219.1 581.2 L 214.1 582.4 L 212.0 582.5 L 209.6 581.5 L 205.4 586.5 L 202.7 585.0 L 197.2 583.6 L 195.2 583.8 L 195.7 582.2 L 195.1 581.9 L 193.2 583.2 L 191.9 585.5 L 193.1 589.8 L 194.6 591.1 L 194.7 592.8 L 188.3 596.5 L 184.9 601.2 L 172.9 600.9 L 168.6 606.4 L 168.0 605.5 L 165.9 605.6 L 165.9 607.8 L 168.1 608.4 L 169.4 612.0 L 170.6 611.7 L 172.1 613.6 L 172.4 616.0 L 171.6 617.1 L 172.3 617.7 L 174.7 618.3 L 176.3 615.5 L 178.9 614.1 L 182.4 616.5 L 185.2 620.4 L 188.5 620.0 L 190.8 621.0 L 195.3 626.5 L 194.8 627.3 L 193.4 626.7 L 192.2 627.2 L 188.3 630.7 L 186.2 630.9 L 183.8 638.9 L 182.0 670.7 L 180.8 676.2 L 182.5 678.7 L 186.2 677.2 L 184.9 679.5 L 181.7 680.9 L 181.1 681.9 L 181.4 684.0 L 178.1 684.4 L 178.1 685.1 L 179.1 686.4 L 182.7 687.7 L 185.1 687.8 L 195.8 684.6 L 199.7 679.6 L 202.3 678.9 L 204.6 676.9 L 207.1 673.2 L 208.1 669.3 L 210.3 666.7 L 215.6 663.2 L 231.9 656.2 L 241.5 653.3 L 242.9 652.0 L 243.1 649.3 L 247.1 645.4 L 247.6 642.5 L 248.7 642.5 L 252.1 645.0 L 256.4 644.2 L 258.7 642.6 L 259.8 640.7 L 260.2 635.4 L 263.9 632.2 L 264.8 630.0 L 263.3 626.8 L 263.6 625.9 L 269.6 619.6 L 269.6 618.0 L 268.0 616.3 L 268.3 615.0 L 269.8 615.0 L 268.0 612.5 L 269.0 611.0 L 268.9 608.1 L 274.0 608.5 L 277.6 606.7 L 277.8 604.4 L 280.2 603.7 L 282.3 605.2 L 283.7 605.3 L 283.1 606.6 L 281.4 607.7 L 282.5 609.9 L 285.6 607.1 L 288.2 606.9 L 290.0 607.6 L 293.0 604.6 L 297.9 603.7 L 299.3 602.2 L 301.8 601.8 L 304.3 598.9 L 312.1 595.8 L 316.3 592.8 L 322.3 593.3 L 323.3 592.2 L 324.6 587.1 L 326.8 584.1 L 331.7 582.5 L 333.9 582.6 L 335.5 584.1 L 336.4 582.4 L 337.4 582.5 L 338.8 578.9 L 340.9 579.2 L 343.5 577.8 L 346.0 573.3 L 351.1 572.0 L 353.8 573.0 L 355.1 571.5 L 355.4 569.5 L 357.7 566.6 L 361.6 565.7 L 363.3 566.7 L 366.2 565.6 L 367.4 564.4 L 366.8 558.9 L 367.8 556.7 L 367.7 555.1 L 370.4 554.5 L 372.3 555.7 L 373.2 553.2 L 374.0 552.9 L 374.3 550.6 L 377.1 547.9 L 374.9 545.3 L 374.7 542.5 L 376.8 541.7 L 377.4 542.6 L 376.5 543.2 L 377.1 543.5 L 378.9 542.0 L 378.0 539.7 L 379.3 538.5 L 376.6 535.9 L 375.3 532.1 L 376.3 529.7 L 375.4 528.7 L 375.9 527.9 L 377.2 528.2 L 375.6 526.7 L 375.3 524.5 L 377.3 523.1 L 375.5 521.1 L 375.3 519.2 L 373.9 518.2 L 374.0 517.0 L 375.4 516.8 L 376.5 518.9 L 377.7 519.1 L 378.7 520.5 L 379.8 520.4 L 381.6 518.6 L 379.5 516.9 L 379.9 514.3 L 378.8 514.8 L 376.8 513.0 L 377.3 510.2 L 375.7 510.8 L 375.1 508.5 L 376.6 505.9 L 381.7 501.7 L 383.0 505.0 L 381.4 506.9 L 382.0 507.7 L 384.4 506.6 L 383.8 508.7 L 385.7 511.2 L 385.7 508.6 L 387.1 507.4 L 384.9 506.3 L 385.0 505.4 L 383.5 504.1 L 382.6 500.1 L 385.3 497.6 L 386.0 497.7 L 385.6 498.8 L 386.7 497.5 L 385.9 495.0 L 380.4 487.7 L 379.5 485.7 L 380.7 484.5 L 379.8 482.5 L 380.6 480.0 L 379.4 478.4 L 379.5 476.7 L 377.7 476.2 L 376.8 474.9 L 377.2 471.2 L 378.1 470.8 L 379.0 471.8 L 378.0 473.3 L 378.6 473.9 L 379.9 473.8 L 381.1 471.7 L 379.8 471.3 L 379.8 469.4 L 378.6 468.4 L 379.4 467.2 L 376.5 463.7 L 377.8 462.5 L 376.6 461.2 L 376.7 458.4 L 379.0 459.3 L 379.8 458.8 L 380.1 453.6 L 377.8 452.1 L 377.9 448.2 L 375.7 443.1 L 376.6 442.1 L 375.1 439.4 L 375.6 437.8 L 372.8 432.6 L 372.0 428.5 L 369.7 423.6 L 369.6 419.8 L 370.3 418.5 L 366.1 411.1 L 362.4 400.9 L 362.5 395.6 L 363.4 395.5 L 364.2 393.8 L 361.7 392.5 L 360.8 388.6 L 359.9 388.6 L 359.0 386.2 L 357.7 385.7 L 357.7 386.8 L 356.6 387.4 L 355.3 386.9 L 352.5 381.7 L 351.0 382.1 L 348.7 380.3 L 342.8 371.8 L 340.5 365.5 L 339.3 365.2 L 335.5 361.5 L 333.7 357.7 L 333.9 356.4 L 337.0 355.6 L 337.7 354.9 L 337.3 354.3 L 335.3 354.4 L 333.4 353.5 L 332.5 354.4 L 333.3 355.6 L 332.5 356.5 L 331.4 356.9 L 329.3 356.2 L 328.8 353.6 L 331.2 351.0 L 327.0 350.2 L 323.7 345.4 L 323.5 346.6 L 322.8 346.7 L 318.1 343.9 L 309.4 336.7 L 300.5 331.3 L 289.3 322.5 L 284.2 316.8 L 283.4 312.1 L 277.4 308.5 L 267.0 300.3 L 262.8 295.6 L 255.0 282.3 L 254.3 277.8 L 255.8 275.7 L 257.8 274.9 L 253.9 269.7 L 253.7 266.9 L 252.8 266.8 L 252.5 267.8 L 249.9 266.9 L 246.3 262.7 L 241.7 259.9 L 238.5 258.9 L 233.4 254.1 L 232.3 251.2 L 230.3 250.3 L 226.5 244.3 L 224.9 239.3 L 221.8 234.0 L 219.0 232.7 L 217.8 229.2 L 219.0 224.9 L 222.7 223.7 L 223.2 218.5 L 227.2 214.2 L 226.8 213.1 L 225.8 212.7 L 225.5 211.1 L 226.5 209.5 L 226.6 203.7 L 227.3 202.9 L 227.5 200.1 L 229.0 197.4 L 230.9 196.9 L 232.1 195.0 L 234.3 187.6 L 236.1 186.7 L 238.3 187.9 L 241.4 186.8 L 244.4 184.8 L 249.2 178.9 L 253.0 175.9 L 255.3 175.1 L 257.9 174.9 L 259.1 175.9 L 260.4 175.2 L 261.8 172.2 L 260.1 168.0 L 261.3 165.2 L 261.0 162.7 L 260.0 161.1 L 260.7 159.2 L 263.9 157.0 L 266.3 153.6 L 268.4 153.3 L 269.5 154.8 L 270.3 154.5 L 267.9 150.0 L 268.6 149.3 L 271.5 149.9 L 274.1 149.0 L 272.5 147.0 L 273.5 144.9 L 277.9 143.7 L 278.5 142.7 L 282.0 142.6 L 285.5 143.9 L 287.9 143.3 L 289.9 141.3 L 294.7 141.2 L 296.5 139.0 L 301.8 135.6 L 305.8 130.4 L 302.7 131.5 L 301.3 129.7 L 302.1 128.1 L 306.0 127.7 L 308.1 124.2 L 311.6 122.9 L 313.7 119.6 L 314.8 119.6 L 315.6 120.9 L 317.4 119.8 L 318.2 120.5 L 318.0 121.8 L 315.4 124.2 L 315.9 125.4 L 317.7 124.4 L 319.9 124.2 L 321.9 123.1 L 322.2 121.5 L 320.7 122.8 L 318.2 122.8 L 318.3 122.3 L 320.5 121.7 L 323.2 118.0 L 324.6 117.2 L 324.5 115.1 L 320.3 115.2 L 317.9 113.4 L 317.4 112.0 L 314.6 111.5 L 308.3 113.7 L 303.6 113.4 L 301.7 114.3 L 300.8 114.2 L 299.3 111.4 L 298.0 111.6 L 295.1 114.2 L 294.4 113.6 L 293.9 110.3 L 291.8 107.9 L 288.9 109.3 L 282.8 105.1 L 278.7 103.6 L 278.7 102.9 L 281.1 100.5 L 278.6 98.2 L 277.2 99.5 L 276.4 99.4 L 274.9 97.4 L 270.9 97.4 L 268.0 95.9 L 265.5 97.5 L 265.0 96.0 L 266.0 92.0 L 265.0 90.5 L 265.6 89.5 L 264.4 88.3 L 265.6 86.3 L 263.6 81.5 L 259.4 81.0 L 260.5 79.4 L 259.5 78.2 L 259.5 76.4 L 260.4 75.1 L 261.5 69.8 L 263.3 70.9 L 265.8 70.7 L 269.0 63.0 L 271.5 61.0 L 267.3 59.3 L 266.0 57.2 L 264.4 57.0 L 263.3 58.0 L 261.5 55.7 L 257.6 54.6 L 256.4 56.3 L 251.3 57.4 L 249.8 58.4 L 245.8 57.4 L 244.6 54.0 L 241.7 52.4 L 235.6 52.5 L 234.8 52.7 L 234.4 54.4 L 228.7 54.9 L 227.7 53.2 L 222.6 49.5 L 215.4 48.6 L 216.0 45.4 L 215.5 44.7 L 212.0 42.1 L 210.3 39.2 L 207.7 38.5 L 204.6 35.0 L 202.0 37.2 L 200.5 40.3 L 198.5 39.6 L 196.2 41.0 L 193.3 40.9 L 190.5 43.1 L 189.3 43.1 L 187.8 44.9 L 186.4 44.3 L 185.1 46.4 L 182.2 47.1 L 182.7 51.1 L 184.1 53.8 L 183.3 55.1 L 180.1 56.8 L 178.7 59.2 L 173.8 60.0 L 172.3 58.7 L 170.2 59.5 L 167.9 61.9 L 162.4 65.7 L 157.9 62.8 L 157.7 59.1 L 151.3 60.6 L 147.9 64.9 L 145.7 73.6 L 142.3 72.0 L 139.0 69.3 L 131.8 61.7 L 130.1 61.5 L 127.2 65.1 L 127.6 67.8 L 125.6 69.6 L 122.3 66.9 L 121.5 63.1 L 117.8 60.7 L 116.5 60.7 L 115.0 62.9 L 114.6 65.8 L 113.8 66.8 L 110.7 67.7 L 109.2 69.1 L 110.2 71.8 L 107.5 73.7 L 105.8 74.0 L 105.6 75.8 L 104.2 76.3 L 99.0 74.1 L 95.8 69.1 L 89.5 65.4 L 87.3 65.5 L 85.3 64.2 L 84.2 64.3 L 84.2 65.0 L 81.6 62.4 L 80.5 62.1 L 78.8 63.0 L 76.1 66.3 L 76.5 67.9 L 75.8 69.5 L 70.2 75.1 L 69.6 76.1 L 70.4 76.9 L 70.2 77.9 L 66.1 77.3 L 65.0 78.6 Z"/>
+              <g aria-label="Ha Giang">
+                <circle class="map-marker" id="ha-giang-dot" cx="190" cy="60" r="4"/>
+                <text class="map-label" x="198" y="57">HA GIANG</text>
+              </g>
+            </svg>
+          </div>
+
+          <svg class="route-overlay" id="ha-giang-route-overlay" aria-hidden="true">
+            <path class="route-line" id="ha-giang-route-line" pathLength="1"/>
+          </svg>
+
+          <div class="chapter-title-wrap" id="ha-giang-title-wrap">
+            <h2 class="chapter-title" id="ha-giang-title">Ha Giang<em>.</em></h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="ha-giang" aria-labelledby="ha-giang-narrative-title">
+        <div class="chapter-content">
+          <div class="chapter-heading">
+            <p class="eyebrow">03 / Ha Giang</p>
+            <h2 id="ha-giang-narrative-title">A diverse landscape where nature is not just a part of life. <em>It is life.</em></h2>
+          </div>
+          <div class="narrative">
+            <p>The mountainous region of Ha Giang is home to at least 19 different minority ethnic groups. The largest of which is the Hmong, which makes up 34.24% of the region's population.</p>
+            <p class="placeholder-note">I toured Ha Giang with Hu, a local shaman for hundreds of Hmong people in the region. While he is young for a shaman, he was filled with knowledge of how the region's Hmong people live within the spirit of their surroundings. His teachings also highlighted the importance of family, the power of language, and the beauty of handmade craft. I spent an afternoon with the women of the Lung Tam Weaving Village, who are working to continue and preserve traditional craft village of brocade weaving. When I tried to show my gratitude by thanking one weaver in Vietnamese, I was surprised to learn that she does not speak the "Mother Language." A translator explained to me that the weaver, named Me, only speaks her indigenous language as a method of preserving her indigenous identity.</p>
+          </div>
+          <div class="hanoi-feature">
+            <div class="image-placeholder image-placeholder-1" role="img" aria-label="Printing">
+              <img src="Images/Printing.jpg" alt="Printing">
+            </div>
+            <blockquote class="quote-placeholder-1">
+              “For generations, our community has preserved the art of hand-weaving, a cultural tradition deeply intertwined with daily life.”
+              <cite class="quote-attribution">- Weavers of the Lung Tam Weaving Village</cite>
+            </blockquote>
+            <blockquote class="quote-placeholder-2">
+              “When we die, we need to go to the hemp tree. We always wear the traditional clothes made of hemp. If you don't wear the traditional clothes you will meet the old generation and they won't know who you are.”
+              <cite class="quote-attribution">- Hu</cite>
+            </blockquote>
+            <div class="image-placeholder image-placeholder-2" role="img" aria-label="Hemp">
+              <img src="Images/Hemp.jpg" alt="Hemp">
+            </div>
+            <div class="image-placeholder image-placeholder-3" role="img" aria-label="Hu">
+              <img src="Images/Hu.jpg" alt="Hu">
+            </div>
+            <blockquote class="quote-placeholder-3">
+              “Our language and our crafts are the spirit and identity of our culture”
+              <cite class="quote-attribution">- Hu</cite>
+            </blockquote>
+            <blockquote class="quote-placeholder-4">
+              “We all work in the day and usually the men work away from the home. But in the evening we always return. We are about family.”
+              <cite class="quote-attribution">- Hu</cite>
+            </blockquote>
+            <div class="image-placeholder image-placeholder-4" role="img" aria-label="Village">
+              <img src="Images/Village.jpg" alt="Village">
+            </div>
+            <div class="image-placeholder image-placeholder-5" role="img" aria-label="Weaver">
+              <img src="Images/Weaver.png" alt="Weaver">
+            </div>
+            <blockquote class="quote-placeholder-5">
+              “From planting flax on the hillside, tending and harvesting it, stripping the fibers, spinning the threads, to spinning on wooden looms, every step carries the patience and devotion of our people.”
+              <cite class="quote-attribution">- Weavers of the Lung Tam Weaving Village</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey" id="bai-tu-long-journey" aria-label="Journey from the map to Bai Tu Long">
+        <div class="scene" id="bai-tu-long-scene">
+          <div class="map-wrap" id="bai-tu-long-map-wrap" aria-label="Map of Vietnam with Bai Tu Long labeled">
+            <svg class="map" viewBox="0 0 440 760" role="img" aria-labelledby="bai-tu-long-map-title">
+              <title id="bai-tu-long-map-title">Bai Tu Long on the map of Vietnam</title>
+              <path class="map-land" d="M65 78 C95 80 125 70 145 75 L190 60 L228 139 L307 137 C330 170 350 210 360 250 L350 320 L330 390 L300 460 L275 530 L250 600 L210 650 L180 680 L160 610 L150 530 L140 450 L130 370 L120 290 L100 220 L65 78Z"/>
+              <g aria-label="Bai Tu Long">
+                <circle class="map-marker" id="bai-tu-long-dot" cx="307" cy="137" r="4"/>
+                <text class="map-label" x="316" y="140">BAI TU LONG BAY</text>
+              </g>
+            </svg>
+          </div>
+          <svg class="route-overlay" id="bai-tu-long-route-overlay" aria-hidden="true">
+            <path class="route-line" id="bai-tu-long-route-line" pathLength="1"/>
+          </svg>
+          <div class="chapter-title-wrap" id="bai-tu-long-title-wrap">
+            <h2 class="chapter-title" id="bai-tu-long-title">Bai Tu Long<em>.</em></h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="bai-tu-long" aria-labelledby="bai-tu-long-narrative-title">
+        <div class="chapter-content">
+          <div class="chapter-heading">
+            <p class="eyebrow">04 / Bai Tu Long</p>
+            <h2 id="bai-tu-long-narrative-title">On the water and <em>immersed in tradition.</em></h2>
+          </div>
+          <div class="narrative">
+            <p>In the waters of Bai Tu Long Bay, the Vung Vieng Fishing Village continues to preserve traditional fishing techniques that have been used in the area for generations.</p>
+            <p class="placeholder-note">Today, there are about 50 households continuing to live in the same ways that their ancestors did, relying on fishing as their main livelihood. I had the chance to visit their floating school and floating cultural center, where I witnessed the way that these fisherman practice deep gratitude and understanding of their environment every day, as a natural part of daily life. I was particularly struck by the patience with which the pearl farmers of this village approach their work. Their sustainable practices are not new or over-engineered. It is simply the way of their ancestors.</p>
+          </div>
+          <div class="hanoi-feature">
+            <div class="image-placeholder image-placeholder-1" role="img" aria-label="Fisherhouse">
+              <img src="Images/Fisherhouse.jpg" alt="Fisherhouse">
+            </div>
+            <blockquote class="quote-placeholder-1">
+              “They live on the bay but they don't take from the bay. They care for the bay. And that is why Mother Nature blessed them so well.”
+              <cite class="quote-attribution">- village tour guide</cite>
+            </blockquote>
+            <blockquote class="quote-placeholder-2">
+              “Here, because the water is cooler and calmer, the pearl takes longer. It is about 3-4 years. But they wait.”
+              <cite class="quote-attribution">- village tour guide</cite>
+            </blockquote>
+            <div class="image-placeholder image-placeholder-2" role="img" aria-label="Pearl">
+              <img src="Images/Pearl.jpg" alt="Pearl">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="methodology" id="methodology" aria-labelledby="methodology-title">
+        <h2 class="methodology-title" id="methodology-title">Methodology and Experience</h2>
+        <div class="methodology-content">
+          <div class="methodology-images" aria-label="Methodology images">
+            <div class="image-placeholder" role="img" aria-label="Group">
+              <img src="Images/Group.jpg" alt="Group">
+            </div>
+            <div class="image-placeholder" role="img" aria-label="Hmong notes">
+              <img src="Images/Hmong_note.jpg" alt="Hmong notes">
+            </div>
+            <div class="image-placeholder" role="img" aria-label="River">
+              <img src="Images/River.jpg" alt="River">
+            </div>
+            <div class="image-placeholder" role="img" aria-label="Village sign">
+              <img src="Images/villagesign.jpg" alt="Village sign">
+            </div>
+          </div>
+          <div class="methodology-narrative">
+            <p>I conducted this research for 2 months from the United States and 2 weeks in Vietnam as a recipient of the Michael P. Metcalf Memorial Fund and Christine T. Grinavic Adventurer's Fund grant from the Rhode Island foundation. With a limited amount of time to conduct on the ground research in Vietnam, I decided to focus on a particular NbS project in Hanoi, the capital city of Vietnam. By studying a singular context I do not attempt to understand the implementation of all NbS in all of Vietnam. Instead, I hope to demonstrate how planners and engineers in one urban context are using and studying one solution in order to draw some parallels and contrasts between Nature based solutions in urban areas and nature based living in indigenous and rural areas of Vietnam.</p>
+
+            <p>Due to my identity as an outsider in Vietnam, especially in Indigenous communities, all of my research was conducted with indigenous peoples who work in the tourism industry. This almost certainly biased these conversations towards topics deemed desirable or palatable for tourists. That said, the tourist perspective allowed me to observe the singularity of indigenous, specifically Hmong, practices that embody nature based living.</p>
+
+            <p>Before arriving in Vietnam I conducted preliminary research about the changing urban and rural landscapes of Vietnam, engineered nature based solutions actively being implemented and some Hmong practices. While conducting my research I focused on four qualitative categories: Priorities (P), Strategies (S), Attitudes (A), and Hopes (H).</p>
+
+            <p>My questions for professionals in urban environments included:</p>
+            <ol>
+              <li>Which performance area improved by nature based solutions is most important to your work and/or needed specifically in Hanoi? (P)</li>
+              <li>What is the first step of implementing an NbS? Who are the first people you speak with? (S)</li>
+              <li>Where does funding come from? (S)</li>
+              <li>What brought you into this field of work? (A)</li>
+              <li>What role does nature play in your life, beyond your professional career? (A)</li>
+              <li>What does the future of your work look like? (H)</li>
+              <li>Where do you predict the future of nature based solutions is going?</li>
+              <li>What does your dream future look like? (H)</li>
+            </ol>
+
+            <p>My questions for locals in rural environments included:</p>
+            <ol>
+              <li>What role does nature play in your life? (A)</li>
+              <li>How do you feel about changes to the environment? (A)</li>
+              <li>Would you say that you live a nature based life? (A)</li>
+              <li>Are there any ways you wish the government would support you? (P)</li>
+              <li>What are the biggest challenges you face day to day? (P)</li>
+              <li>How has your environment changed in the last 5, 10, and 20 years? (P)</li>
+              <li>How do you interact with nature on the day to day? (S)</li>
+              <li>How do you deal with extreme weather/environmental changes? (S)</li>
+              <li>What does your dream future look like? (H)</li>
+            </ol>
+
+            <p>This list is incomplete, as I also asked further questions which were sparked by the conversations themselves. I did not ask every question during every interview, deciding instead to let these conversations follow their natural path. I found that this allowed for more honest and personal reflections. While I do not transcribe any conversation above, every interaction informed my findings.</p>
+
+            <p>I owe many people gratitude for their support in this project. Firstly, thank you to the Rhode Island Foundation for the financial support to make this project possible. Thank you to Sam Dickens for your unbelievable kindness in aiding my pre-departure research, meeting with me in Hanoi, and setting up further conversations to aid this process. Thank you also to engineer Le Nam Phong, Dr. Nguyen Cao Lanh and the HUCE for hosting me and showing me the NbS hub site. Finally, thank you to Hu, Thien, Hannah, Quong, and all of the individuals in the Ha Giang villages who hosted, fed, toured, and spoke with me. Your kindness and hospitality are truly inspiring.</p>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -604,10 +1101,32 @@
         const intro = document.getElementById("intro-copy");
         const mapWrap = document.getElementById("map-wrap");
         const mapMarker = document.getElementById("hanoi-dot");
+        const haGiangMarker = document.getElementById("ha-giang-dot");
         const heading = document.getElementById("chapter-title");
         const overlay = document.getElementById("route-overlay");
         const route = document.getElementById("route-line");
+        const haGiangJourney = document.getElementById("ha-giang-journey");
+        const haGiangScene = document.getElementById("ha-giang-scene");
+        const haGiangHeading = document.getElementById("ha-giang-title");
+        const haGiangOverlay = document.getElementById("ha-giang-route-overlay");
+        const haGiangRoute = document.getElementById("ha-giang-route-line");
+        const haGiangMap = document.getElementById("ha-giang-map-wrap");
+        const baiTuLongJourney = document.getElementById("bai-tu-long-journey");
+        const baiTuLongScene = document.getElementById("bai-tu-long-scene");
+        const baiTuLongMarker = document.getElementById("bai-tu-long-dot");
+        const baiTuLongHeading = document.getElementById("bai-tu-long-title");
+        const baiTuLongOverlay = document.getElementById("bai-tu-long-route-overlay");
+        const baiTuLongRoute = document.getElementById("bai-tu-long-route-line");
+        const baiTuLongMap = document.getElementById("bai-tu-long-map-wrap");
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        const sourceOutline = mapWrap.querySelector(".map-land");
+        [haGiangMap, baiTuLongMap].forEach((stageMap) => {
+          stageMap.querySelectorAll(".map-land").forEach((outline) => outline.remove());
+          const clonedOutline = sourceOutline.cloneNode(true);
+          const stageSvg = stageMap.querySelector("svg");
+          stageSvg.insertBefore(clonedOutline, stageSvg.firstChild);
+        });
 
         document.querySelector("main").prepend(mapWrap);
 
@@ -625,6 +1144,38 @@
           const endY = headingRect.top + headingRect.height * 0.58 - sceneRect.top;
           const bend = Math.max(50, Math.abs(endX - startX) * 0.38);
           route.setAttribute("d", `M ${startX} ${startY} C ${startX - bend} ${startY + 45}, ${endX + bend} ${endY - 55}, ${endX} ${endY}`);
+
+          const haSceneRect = haGiangScene.getBoundingClientRect();
+          const haMarkerRect = haGiangMarker.getBoundingClientRect();
+          const haHeadingRect = haGiangHeading.getBoundingClientRect();
+          const haWidth = haGiangScene.clientWidth;
+          const haHeight = haGiangScene.clientHeight;
+          haGiangOverlay.setAttribute("viewBox", `0 0 ${haWidth} ${haHeight}`);
+
+          const haStartX = haMarkerRect.left + haMarkerRect.width / 2 - haSceneRect.left;
+          const haStartY = haMarkerRect.top + haMarkerRect.height / 2 - haSceneRect.top;
+          const haEndX = haHeadingRect.left - haSceneRect.left;
+          const haEndY = haHeadingRect.top + haHeadingRect.height * 0.58 - haSceneRect.top;
+          const haBend = Math.max(50, Math.abs(haEndX - haStartX) * 0.38);
+          haGiangRoute.setAttribute("d", `M ${haStartX} ${haStartY} C ${haStartX - haBend} ${haStartY + 45}, ${haEndX + haBend} ${haEndY - 55}, ${haEndX} ${haEndY}`);
+
+          [
+            [baiTuLongScene, baiTuLongMarker, baiTuLongHeading, baiTuLongOverlay, baiTuLongRoute]
+          ].forEach(([stageScene, stageMarker, stageHeading, stageOverlay, stageRoute]) => {
+            const stageSceneRect = stageScene.getBoundingClientRect();
+            const stageMarkerRect = stageMarker.getBoundingClientRect();
+            const stageHeadingRect = stageHeading.getBoundingClientRect();
+            const stageWidth = stageScene.clientWidth;
+            const stageHeight = stageScene.clientHeight;
+            stageOverlay.setAttribute("viewBox", `0 0 ${stageWidth} ${stageHeight}`);
+
+            const stageStartX = stageMarkerRect.left + stageMarkerRect.width / 2 - stageSceneRect.left;
+            const stageStartY = stageMarkerRect.top + stageMarkerRect.height / 2 - stageSceneRect.top;
+            const stageEndX = stageHeadingRect.left - stageSceneRect.left;
+            const stageEndY = stageHeadingRect.top + stageHeadingRect.height * 0.58 - stageSceneRect.top;
+            const stageBend = Math.max(50, Math.abs(stageEndX - stageStartX) * 0.38);
+            stageRoute.setAttribute("d", `M ${stageStartX} ${stageStartY} C ${stageStartX - stageBend} ${stageStartY + 45}, ${stageEndX + stageBend} ${stageEndY - 55}, ${stageEndX} ${stageEndY}`);
+          });
         }
 
         let frame = 0;
@@ -644,6 +1195,45 @@
             document.getElementById("chapter-title-wrap").style.opacity = String(headingProgress);
             document.getElementById("chapter-title-wrap").style.transform = `translateY(${14 * (1 - headingProgress)}px)`;
             journey.dataset.progress = progress > 0.82 ? "complete" : "drawing";
+
+            const haRect = haGiangJourney.getBoundingClientRect();
+            const haDistance = haGiangJourney.offsetHeight - window.innerHeight;
+            const haProgress = haDistance > 0 ? Math.max(0, Math.min(1, -haRect.top / haDistance)) : 0;
+            const haDrawProgress = Math.min(1, haProgress / 0.76);
+            const haHeadingProgress = Math.max(0, Math.min(1, (haProgress - 0.66) / 0.16));
+            haGiangRoute.style.strokeDashoffset = String(1 - haDrawProgress);
+            document.getElementById("ha-giang-title-wrap").style.opacity = String(haHeadingProgress);
+            document.getElementById("ha-giang-title-wrap").style.transform = `translateY(${14 * (1 - haHeadingProgress)}px)`;
+            haGiangJourney.dataset.progress = haProgress > 0.82 ? "complete" : "drawing";
+
+            if (haRect.top <= window.innerHeight * 0.35 && haRect.bottom >= 0) {
+              mapWrap.style.opacity = "0";
+              haGiangMap.style.opacity = String(0.65 - haHeadingProgress * 0.33);
+              route.style.strokeDashoffset = "1";
+            } else {
+              haGiangMap.style.opacity = "0";
+            }
+
+            [
+              [baiTuLongJourney, baiTuLongRoute, "bai-tu-long-title-wrap", baiTuLongMap]
+            ].forEach(([stageJourney, stageRoute, titleWrapId, stageMap]) => {
+              const stageRect = stageJourney.getBoundingClientRect();
+              const stageDistance = stageJourney.offsetHeight - window.innerHeight;
+              const stageProgress = stageDistance > 0 ? Math.max(0, Math.min(1, -stageRect.top / stageDistance)) : 0;
+              const stageDrawProgress = Math.min(1, stageProgress / 0.76);
+              const stageHeadingProgress = Math.max(0, Math.min(1, (stageProgress - 0.66) / 0.16));
+              stageRoute.style.strokeDashoffset = String(1 - stageDrawProgress);
+              document.getElementById(titleWrapId).style.opacity = String(stageHeadingProgress);
+              document.getElementById(titleWrapId).style.transform = `translateY(${14 * (1 - stageHeadingProgress)}px)`;
+
+              if (stageRect.top <= window.innerHeight * 0.35 && stageRect.bottom >= 0) {
+                mapWrap.style.opacity = "0";
+                haGiangMap.style.opacity = "0";
+                stageMap.style.opacity = String(0.65 - stageHeadingProgress * 0.33);
+              } else {
+                stageMap.style.opacity = "0";
+              }
+            });
 
             if (reduceMotion.matches) {
               route.style.strokeDashoffset = "0";
